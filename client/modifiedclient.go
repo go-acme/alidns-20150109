@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,11 +25,14 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
-	client.EndpointRule = dara.String("regional")
-	client.EndpointMap = map[string]*string{
-		"cn-hangzhou": dara.String("alidns.aliyuncs.com"),
-		"public":      dara.String("alidns.aliyuncs.com"),
+	client.ProductId = dara.String("Alidns")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
 	}
+
+	client.Spi = gatewayClient
+	client.EndpointRule = dara.String("central")
 	_err = client.CheckConfig(config)
 	if _err != nil {
 		return _err
@@ -62,13 +66,13 @@ func GetEndpoint(client *Client, productId *string, regionId *string, endpointRu
 
 // Summary:
 //
-// Adds a custom line for a domain name.
+// Adds a custom line to a domain name.
 //
 // Description:
 //
-// The end IP address of an IP address segment must be greater than or equal to its start IP address.
+// The IP addresses in each IP address segment must meet the following condition: EndIp >= StartIp.
 //
-// The IP address ranges of segments cannot overlap across any custom lines for the domain name.
+// The IP address ranges of all IP address segments in all custom lines under a domain name must not overlap.
 //
 // @param request - AddCustomLineRequest
 //
@@ -124,13 +128,13 @@ func AddCustomLineWithOptions(client *Client, request *AddCustomLineRequest, run
 
 // Summary:
 //
-// Adds a custom line for a domain name.
+// Adds a custom line to a domain name.
 //
 // Description:
 //
-// The end IP address of an IP address segment must be greater than or equal to its start IP address.
+// The IP addresses in each IP address segment must meet the following condition: EndIp >= StartIp.
 //
-// The IP address ranges of segments cannot overlap across any custom lines for the domain name.
+// The IP address ranges of all IP address segments in all custom lines under a domain name must not overlap.
 //
 // @param request - AddCustomLineRequest
 //
@@ -148,7 +152,7 @@ func AddCustomLine(client *Client, request *AddCustomLineRequest) (_result *AddC
 
 // Summary:
 //
-// Adds a domain name to the DNS authoritative proxy service.
+// Adds an authoritative DNS proxy domain name based on the specified parameters.
 //
 // @param request - AddDnsCacheDomainRequest
 //
@@ -224,7 +228,7 @@ func AddDnsCacheDomainWithOptions(client *Client, request *AddDnsCacheDomainRequ
 
 // Summary:
 //
-// Adds a domain name to the DNS authoritative proxy service.
+// Adds an authoritative DNS proxy domain name based on the specified parameters.
 //
 // @param request - AddDnsCacheDomainRequest
 //
@@ -242,7 +246,7 @@ func AddDnsCacheDomain(client *Client, request *AddDnsCacheDomainRequest) (_resu
 
 // Summary:
 //
-// Adds an access strategy.
+// Creates an access policy.
 //
 // @param request - AddDnsGtmAccessStrategyRequest
 //
@@ -350,7 +354,7 @@ func AddDnsGtmAccessStrategyWithOptions(client *Client, request *AddDnsGtmAccess
 
 // Summary:
 //
-// Adds an access strategy.
+// Creates an access policy.
 //
 // @param request - AddDnsGtmAccessStrategyRequest
 //
@@ -368,7 +372,7 @@ func AddDnsGtmAccessStrategy(client *Client, request *AddDnsGtmAccessStrategyReq
 
 // Summary:
 //
-// Adds an address pool.
+// Creates an address pool.
 //
 // @param request - AddDnsGtmAddressPoolRequest
 //
@@ -460,7 +464,7 @@ func AddDnsGtmAddressPoolWithOptions(client *Client, request *AddDnsGtmAddressPo
 
 // Summary:
 //
-// Adds an address pool.
+// Creates an address pool.
 //
 // @param request - AddDnsGtmAddressPoolRequest
 //
@@ -482,7 +486,7 @@ func AddDnsGtmAddressPool(client *Client, request *AddDnsGtmAddressPoolRequest) 
 //
 // Description:
 //
-// **
+// ***
 //
 // @param request - AddDnsGtmMonitorRequest
 //
@@ -558,7 +562,7 @@ func AddDnsGtmMonitorWithOptions(client *Client, request *AddDnsGtmMonitorReques
 //
 // Description:
 //
-// **
+// ***
 //
 // @param request - AddDnsGtmMonitorRequest
 //
@@ -576,11 +580,15 @@ func AddDnsGtmMonitor(client *Client, request *AddDnsGtmMonitorRequest) (_result
 
 // Summary:
 //
-// Adds a domain name.
+// Adds a domain name based on the specified parameters.
 //
 // Description:
 //
-// For more information, see <props="china">[Domain name validity](https://help.aliyun.com/document_detail/67788.html)<props="intl">[Domain name validity](https://www.alibabacloud.com/help/zh/doc-detail/67788.htm).
+// For information about domain name validity, see:
+//
+// <props="china">[Domain name validity](https://help.aliyun.com/document_detail/67788.html).
+//
+// <props="intl">[Domain name validity](https://www.alibabacloud.com/help/zh/doc-detail/67788.htm).
 //
 // @param request - AddDomainRequest
 //
@@ -636,11 +644,15 @@ func AddDomainWithOptions(client *Client, request *AddDomainRequest, runtime *da
 
 // Summary:
 //
-// Adds a domain name.
+// Adds a domain name based on the specified parameters.
 //
 // Description:
 //
-// For more information, see <props="china">[Domain name validity](https://help.aliyun.com/document_detail/67788.html)<props="intl">[Domain name validity](https://www.alibabacloud.com/help/zh/doc-detail/67788.htm).
+// For information about domain name validity, see:
+//
+// <props="china">[Domain name validity](https://help.aliyun.com/document_detail/67788.html).
+//
+// <props="intl">[Domain name validity](https://www.alibabacloud.com/help/zh/doc-detail/67788.htm).
 //
 // @param request - AddDomainRequest
 //
@@ -658,7 +670,7 @@ func AddDomain(client *Client, request *AddDomainRequest) (_result *AddDomainRes
 
 // Summary:
 //
-// Creates a backup for a domain based on the specified domain name and backup cycle.
+// Creates a backup for a domain name based on the specified domain name and backup cycle.
 //
 // @param request - AddDomainBackupRequest
 //
@@ -710,7 +722,7 @@ func AddDomainBackupWithOptions(client *Client, request *AddDomainBackupRequest,
 
 // Summary:
 //
-// Creates a backup for a domain based on the specified domain name and backup cycle.
+// Creates a backup for a domain name based on the specified domain name and backup cycle.
 //
 // @param request - AddDomainBackupRequest
 //
@@ -728,7 +740,7 @@ func AddDomainBackup(client *Client, request *AddDomainBackupRequest) (_result *
 
 // Summary:
 //
-// Creates a domain name group.
+// Adds a domain name group based on the specified parameters.
 //
 // @param request - AddDomainGroupRequest
 //
@@ -776,7 +788,7 @@ func AddDomainGroupWithOptions(client *Client, request *AddDomainGroupRequest, r
 
 // Summary:
 //
-// Creates a domain name group.
+// Adds a domain name group based on the specified parameters.
 //
 // @param request - AddDomainGroupRequest
 //
@@ -794,7 +806,7 @@ func AddDomainGroup(client *Client, request *AddDomainGroupRequest) (_result *Ad
 
 // Summary:
 //
-// Adds a DNS record.
+// Adds a DNS record based on the specified parameters.
 //
 // @param request - AddDomainRecordRequest
 //
@@ -870,7 +882,7 @@ func AddDomainRecordWithOptions(client *Client, request *AddDomainRecordRequest,
 
 // Summary:
 //
-// Adds a DNS record.
+// Adds a DNS record based on the specified parameters.
 //
 // @param request - AddDomainRecordRequest
 //
@@ -888,7 +900,7 @@ func AddDomainRecord(client *Client, request *AddDomainRecordRequest) (_result *
 
 // Summary:
 //
-// Creates an access strategy based on the specified parameters.
+// Creates an access policy.
 //
 // @param request - AddGtmAccessStrategyRequest
 //
@@ -952,7 +964,7 @@ func AddGtmAccessStrategyWithOptions(client *Client, request *AddGtmAccessStrate
 
 // Summary:
 //
-// Creates an access strategy based on the specified parameters.
+// Creates an access policy.
 //
 // @param request - AddGtmAccessStrategyRequest
 //
@@ -1080,7 +1092,7 @@ func AddGtmAddressPool(client *Client, request *AddGtmAddressPoolRequest) (_resu
 
 // Summary:
 //
-// Adds a health check.
+// Creates a health check.
 //
 // @param request - AddGtmMonitorRequest
 //
@@ -1152,7 +1164,7 @@ func AddGtmMonitorWithOptions(client *Client, request *AddGtmMonitorRequest, run
 
 // Summary:
 //
-// Adds a health check.
+// Creates a health check.
 //
 // @param request - AddGtmMonitorRequest
 //
@@ -1170,7 +1182,7 @@ func AddGtmMonitor(client *Client, request *AddGtmMonitorRequest) (_result *AddG
 
 // Summary:
 //
-// Adds a disaster recovery plan.
+// Creates a disaster recovery plan.
 //
 // @param request - AddGtmRecoveryPlanRequest
 //
@@ -1226,7 +1238,7 @@ func AddGtmRecoveryPlanWithOptions(client *Client, request *AddGtmRecoveryPlanRe
 
 // Summary:
 //
-// Adds a disaster recovery plan.
+// Creates a disaster recovery plan.
 //
 // @param request - AddGtmRecoveryPlanRequest
 //
@@ -1244,17 +1256,17 @@ func AddGtmRecoveryPlan(client *Client, request *AddGtmRecoveryPlanRequest) (_re
 
 // Summary:
 //
-// Adds an authoritative record for recursive resolution.
+// Creates a built-in authoritative resolution record for recursion parse.
 //
 // Description:
 //
-// - You can specify a domain name (DomainName), page number (PageNumber), and page size (PageSize) to retrieve the list of DNS records for that domain name.
+// - You can specify the domain name (DomainName), page number (PageNumber), and number of entries per page (PageSize) to query the DNS record list of a domain name.
 //
-// - To find DNS records that contain a specific keyword, you can specify the keyword for the host record (RRKeyWord), record type (TypeKeyWord), or record value (ValueKeyWord).
+// - You can specify the host record keyword (RRKeyWord), record type keyword (TypeKeyWord), or record value keyword (ValueKeyWord) to query DNS records that contain the specified keyword.
 //
-// - By default, the list of DNS records is sorted from newest to oldest.
+// - By default, the DNS record list is sorted in descending order of the time when the records were added.
 //
-// - You can specify a domain group ID (GroupId). The \\`All Domains\\` group includes all domain names. The \\`Default Group\\` includes domain names that are not assigned to a group.
+// - You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.
 //
 // @param request - AddRecursionRecordRequest
 //
@@ -1334,17 +1346,17 @@ func AddRecursionRecordWithOptions(client *Client, request *AddRecursionRecordRe
 
 // Summary:
 //
-// Adds an authoritative record for recursive resolution.
+// Creates a built-in authoritative resolution record for recursion parse.
 //
 // Description:
 //
-// - You can specify a domain name (DomainName), page number (PageNumber), and page size (PageSize) to retrieve the list of DNS records for that domain name.
+// - You can specify the domain name (DomainName), page number (PageNumber), and number of entries per page (PageSize) to query the DNS record list of a domain name.
 //
-// - To find DNS records that contain a specific keyword, you can specify the keyword for the host record (RRKeyWord), record type (TypeKeyWord), or record value (ValueKeyWord).
+// - You can specify the host record keyword (RRKeyWord), record type keyword (TypeKeyWord), or record value keyword (ValueKeyWord) to query DNS records that contain the specified keyword.
 //
-// - By default, the list of DNS records is sorted from newest to oldest.
+// - By default, the DNS record list is sorted in descending order of the time when the records were added.
 //
-// - You can specify a domain group ID (GroupId). The \\`All Domains\\` group includes all domain names. The \\`Default Group\\` includes domain names that are not assigned to a group.
+// - You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.
 //
 // @param request - AddRecursionRecordRequest
 //
@@ -1444,13 +1456,13 @@ func AddRecursionZone(client *Client, request *AddRecursionZoneRequest) (_result
 
 // Summary:
 //
-// Adds the serverHold status to a specified domain name.
+// Adds the serverHold status information for a specific domain name.
 //
 // Description:
 //
 // ## Request description
 //
-// - This API adds the serverHold property to a specified domain name.
+// - This operation adds the serverHold attribute for a specified domain name.
 //
 // @param request - AddRspDomainServerHoldStatusForGatewayRequest
 //
@@ -1502,13 +1514,13 @@ func AddRspDomainServerHoldStatusForGatewayWithOptions(client *Client, request *
 
 // Summary:
 //
-// Adds the serverHold status to a specified domain name.
+// Adds the serverHold status information for a specific domain name.
 //
 // Description:
 //
 // ## Request description
 //
-// - This API adds the serverHold property to a specified domain name.
+// - This operation adds the serverHold attribute for a specified domain name.
 //
 // @param request - AddRspDomainServerHoldStatusForGatewayRequest
 //
@@ -1526,13 +1538,13 @@ func AddRspDomainServerHoldStatusForGateway(client *Client, request *AddRspDomai
 
 // Summary:
 //
-// Adds the serverHold status for a specified domain name.
+// Adds the serverHold status information for a specific domain name.
 //
 // Description:
 //
-// ## Request description
+// ## Operation description
 //
-// - Adds the serverHold status for a specified domain name.
+// - This operation adds the serverHold status information for a specified domain name.
 //
 // @param request - AddRspDomainServerHoldStatusForGatewayOteRequest
 //
@@ -1584,13 +1596,13 @@ func AddRspDomainServerHoldStatusForGatewayOteWithOptions(client *Client, reques
 
 // Summary:
 //
-// Adds the serverHold status for a specified domain name.
+// Adds the serverHold status information for a specific domain name.
 //
 // Description:
 //
-// ## Request description
+// ## Operation description
 //
-// - Adds the serverHold status for a specified domain name.
+// - This operation adds the serverHold status information for a specified domain name.
 //
 // @param request - AddRspDomainServerHoldStatusForGatewayOteRequest
 //
@@ -1768,13 +1780,13 @@ func ChangeDomainGroup(client *Client, request *ChangeDomainGroupRequest) (_resu
 
 // Summary:
 //
-// Changes the domain name that is attached to a Cloud DNS product.
+// Replaces the domain name bound to an Alibaba Cloud DNS instance.
 //
 // Description:
 //
-// - **You can call this operation to change the domain name that is attached to a Cloud DNS product. To detach a domain name, call this operation and leave the NewDomain parameter empty.**
+// - **Call this operation regardless of whether the Alibaba Cloud DNS instance is currently bound to a domain name. To unbind a domain name from the instance, also call this operation and leave NewDomain empty.**
 //
-// - **This operation applies to instances of earlier versions. If you use a new edition, such as Personal Edition, Enterprise Standard Edition, or Enterprise Ultimate Edition, call the BindInstanceDomains operation instead.**
+// - **This operation applies to legacy instances. For instances of new editions, such as Personal Edition, Enterprise Standard Edition, and Enterprise Ultimate Edition, call the BindInstanceDomains operation.**
 //
 // @param request - ChangeDomainOfDnsProductRequest
 //
@@ -1834,13 +1846,13 @@ func ChangeDomainOfDnsProductWithOptions(client *Client, request *ChangeDomainOf
 
 // Summary:
 //
-// Changes the domain name that is attached to a Cloud DNS product.
+// Replaces the domain name bound to an Alibaba Cloud DNS instance.
 //
 // Description:
 //
-// - **You can call this operation to change the domain name that is attached to a Cloud DNS product. To detach a domain name, call this operation and leave the NewDomain parameter empty.**
+// - **Call this operation regardless of whether the Alibaba Cloud DNS instance is currently bound to a domain name. To unbind a domain name from the instance, also call this operation and leave NewDomain empty.**
 //
-// - **This operation applies to instances of earlier versions. If you use a new edition, such as Personal Edition, Enterprise Standard Edition, or Enterprise Ultimate Edition, call the BindInstanceDomains operation instead.**
+// - **This operation applies to legacy instances. For instances of new editions, such as Personal Edition, Enterprise Standard Edition, and Enterprise Ultimate Edition, call the BindInstanceDomains operation.**
 //
 // @param request - ChangeDomainOfDnsProductRequest
 //
@@ -2032,7 +2044,7 @@ func CreateAtiAgentRegisterInfo(client *Client, request *CreateAtiAgentRegisterI
 
 // Summary:
 //
-// Registers an agent - Step 2: Generates a DNS record for domain ownership verification.
+// Generates DNS records for domain ownership verification in step 2 of agent registration.
 //
 // @param request - CreateAtiAgentRegisterInfoAcmeChallengeRecordRequest
 //
@@ -2080,7 +2092,7 @@ func CreateAtiAgentRegisterInfoAcmeChallengeRecordWithOptions(client *Client, re
 
 // Summary:
 //
-// Registers an agent - Step 2: Generates a DNS record for domain ownership verification.
+// Generates DNS records for domain ownership verification in step 2 of agent registration.
 //
 // @param request - CreateAtiAgentRegisterInfoAcmeChallengeRecordRequest
 //
@@ -2098,7 +2110,7 @@ func CreateAtiAgentRegisterInfoAcmeChallengeRecord(client *Client, request *Crea
 
 // Summary:
 //
-// Submits a real-name registrant.
+// Submits a registrant for real-name verification.
 //
 // @param request - CreateAtiRegistrantRequest
 //
@@ -2182,7 +2194,7 @@ func CreateAtiRegistrantWithOptions(client *Client, request *CreateAtiRegistrant
 
 // Summary:
 //
-// Submits a real-name registrant.
+// Submits a registrant for real-name verification.
 //
 // @param request - CreateAtiRegistrantRequest
 //
@@ -2608,7 +2620,7 @@ func CreateCloudGtmMonitorTemplate(client *Client, request *CreateCloudGtmMonito
 
 // Summary:
 //
-// Creates a public DNS AccessKey.
+// Creates a Public DNS AccessKey.
 //
 // @param request - CreatePdnsAppKeyRequest
 //
@@ -2656,7 +2668,7 @@ func CreatePdnsAppKeyWithOptions(client *Client, request *CreatePdnsAppKeyReques
 
 // Summary:
 //
-// Creates a public DNS AccessKey.
+// Creates a Public DNS AccessKey.
 //
 // @param request - CreatePdnsAppKeyRequest
 //
@@ -2674,7 +2686,7 @@ func CreatePdnsAppKey(client *Client, request *CreatePdnsAppKeyRequest) (_result
 
 // Summary:
 //
-// # Create Public DNS UDP IP Address Segment
+// Creates a UDP IP address range for Public DNS.
 //
 // @param request - CreatePdnsUdpIpSegmentRequest
 //
@@ -2730,7 +2742,7 @@ func CreatePdnsUdpIpSegmentWithOptions(client *Client, request *CreatePdnsUdpIpS
 
 // Summary:
 //
-// # Create Public DNS UDP IP Address Segment
+// Creates a UDP IP address range for Public DNS.
 //
 // @param request - CreatePdnsUdpIpSegmentRequest
 //
@@ -2748,7 +2760,7 @@ func CreatePdnsUdpIpSegment(client *Client, request *CreatePdnsUdpIpSegmentReque
 
 // Summary:
 //
-// Deletes Agent registration information.
+// Deletes the agent registration information.
 //
 // @param request - DeleteAtiAgentRegisterInfoRequest
 //
@@ -2796,7 +2808,7 @@ func DeleteAtiAgentRegisterInfoWithOptions(client *Client, request *DeleteAtiAge
 
 // Summary:
 //
-// Deletes Agent registration information.
+// Deletes the agent registration information.
 //
 // @param request - DeleteAtiAgentRegisterInfoRequest
 //
@@ -2814,7 +2826,7 @@ func DeleteAtiAgentRegisterInfo(client *Client, request *DeleteAtiAgentRegisterI
 
 // Summary:
 //
-// Revokes a verified registrant.
+// Revokes the real-name registration of a registrant.
 //
 // @param request - DeleteAtiRegistrantRequest
 //
@@ -2862,7 +2874,7 @@ func DeleteAtiRegistrantWithOptions(client *Client, request *DeleteAtiRegistrant
 
 // Summary:
 //
-// Revokes a verified registrant.
+// Revokes the real-name registration of a registrant.
 //
 // @param request - DeleteAtiRegistrantRequest
 //
@@ -2950,7 +2962,7 @@ func DeleteCloudGtmAddress(client *Client, request *DeleteCloudGtmAddressRequest
 
 // Summary:
 //
-// Deletes an address pool.
+// Deletes an IPAM pool based on the specified parameters.
 //
 // @param request - DeleteCloudGtmAddressPoolRequest
 //
@@ -3002,7 +3014,7 @@ func DeleteCloudGtmAddressPoolWithOptions(client *Client, request *DeleteCloudGt
 
 // Summary:
 //
-// Deletes an address pool.
+// Deletes an IPAM pool based on the specified parameters.
 //
 // @param request - DeleteCloudGtmAddressPoolRequest
 //
@@ -4062,7 +4074,7 @@ func DeleteSubDomainRecords(client *Client, request *DeleteSubDomainRecordsReque
 
 // Summary:
 //
-// Queries the details of Agent registration information.
+// Queries the details of an agent registration record.
 //
 // @param request - DescribeAtiAgentRegisterInfoRequest
 //
@@ -4110,7 +4122,7 @@ func DescribeAtiAgentRegisterInfoWithOptions(client *Client, request *DescribeAt
 
 // Summary:
 //
-// Queries the details of Agent registration information.
+// Queries the details of an agent registration record.
 //
 // @param request - DescribeAtiAgentRegisterInfoRequest
 //
@@ -4128,7 +4140,7 @@ func DescribeAtiAgentRegisterInfo(client *Client, request *DescribeAtiAgentRegis
 
 // Summary:
 //
-// Queries agent information from the Agent marketplace for the SDK.
+// Queries the agent information for the SDK.
 //
 // @param request - DescribeAtiAgentRegisterInfoMarketRequest
 //
@@ -4192,7 +4204,7 @@ func DescribeAtiAgentRegisterInfoMarketWithOptions(client *Client, request *Desc
 
 // Summary:
 //
-// Queries agent information from the Agent marketplace for the SDK.
+// Queries the agent information for the SDK.
 //
 // @param request - DescribeAtiAgentRegisterInfoMarketRequest
 //
@@ -4844,7 +4856,7 @@ func DescribeCloudGtmAddressReference(client *Client, request *DescribeCloudGtmA
 
 // Summary:
 //
-// Queries the global alert configuration for Global Traffic Manager (GTM).
+// Retrieves the global alert configuration.
 //
 // @param request - DescribeCloudGtmGlobalAlertRequest
 //
@@ -4892,7 +4904,7 @@ func DescribeCloudGtmGlobalAlertWithOptions(client *Client, request *DescribeClo
 
 // Summary:
 //
-// Queries the global alert configuration for Global Traffic Manager (GTM).
+// Retrieves the global alert configuration.
 //
 // @param request - DescribeCloudGtmGlobalAlertRequest
 //
@@ -4984,7 +4996,7 @@ func DescribeCloudGtmInstanceConfigAlert(client *Client, request *DescribeCloudG
 
 // Summary:
 //
-// Queries the full configuration of a GTM 3.0 access domain name, including alert settings, address pools, and address details.
+// Retrieves the complete configuration information of a Global Traffic Management (GTM) instance, including the access domain name, alert notifications, address pools, and detailed address information.
 //
 // @param request - DescribeCloudGtmInstanceConfigFullInfoRequest
 //
@@ -5040,7 +5052,7 @@ func DescribeCloudGtmInstanceConfigFullInfoWithOptions(client *Client, request *
 
 // Summary:
 //
-// Queries the full configuration of a GTM 3.0 access domain name, including alert settings, address pools, and address details.
+// Retrieves the complete configuration information of a Global Traffic Management (GTM) instance, including the access domain name, alert notifications, address pools, and detailed address information.
 //
 // @param request - DescribeCloudGtmInstanceConfigFullInfoRequest
 //
@@ -5122,6 +5134,10 @@ func DescribeCloudGtmMonitorTemplate(client *Client, request *DescribeCloudGtmMo
 	return _result, _err
 }
 
+// Summary:
+//
+// Retrieves the overview information of a GTM instance.
+//
 // @param request - DescribeCloudGtmSummaryRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -5162,6 +5178,10 @@ func DescribeCloudGtmSummaryWithOptions(client *Client, request *DescribeCloudGt
 	return _result, _err
 }
 
+// Summary:
+//
+// Retrieves the overview information of a GTM instance.
+//
 // @param request - DescribeCloudGtmSummaryRequest
 //
 // @return DescribeCloudGtmSummaryResponse
@@ -5445,7 +5465,7 @@ func DescribeDNSSLBSubDomains(client *Client, request *DescribeDNSSLBSubDomainsR
 
 // Summary:
 //
-// Queries authoritative proxy domain names based on the specified parameters.
+// Queries the list of authoritative proxy domain names of a user based on a parameter query.
 //
 // @param request - DescribeDnsCacheDomainsRequest
 //
@@ -5501,7 +5521,7 @@ func DescribeDnsCacheDomainsWithOptions(client *Client, request *DescribeDnsCach
 
 // Summary:
 //
-// Queries authoritative proxy domain names based on the specified parameters.
+// Queries the list of authoritative proxy domain names of a user based on a parameter query.
 //
 // @param request - DescribeDnsCacheDomainsRequest
 //
@@ -5519,7 +5539,7 @@ func DescribeDnsCacheDomains(client *Client, request *DescribeDnsCacheDomainsReq
 
 // Summary:
 //
-// Queries the access strategies for a Global Traffic Manager (GTM) instance.
+// Retrieves the access policies of an instance by instance ID.
 //
 // @param request - DescribeDnsGtmAccessStrategiesRequest
 //
@@ -5579,7 +5599,7 @@ func DescribeDnsGtmAccessStrategiesWithOptions(client *Client, request *Describe
 
 // Summary:
 //
-// Queries the access strategies for a Global Traffic Manager (GTM) instance.
+// Retrieves the access policies of an instance by instance ID.
 //
 // @param request - DescribeDnsGtmAccessStrategiesRequest
 //
@@ -5597,7 +5617,7 @@ func DescribeDnsGtmAccessStrategies(client *Client, request *DescribeDnsGtmAcces
 
 // Summary:
 //
-// Retrieves the details of a specified access strategy.
+// Retrieves the details of an access policy by using the access policy ID.
 //
 // @param request - DescribeDnsGtmAccessStrategyRequest
 //
@@ -5645,7 +5665,7 @@ func DescribeDnsGtmAccessStrategyWithOptions(client *Client, request *DescribeDn
 
 // Summary:
 //
-// Retrieves the details of a specified access strategy.
+// Retrieves the details of an access policy by using the access policy ID.
 //
 // @param request - DescribeDnsGtmAccessStrategyRequest
 //
@@ -5931,7 +5951,7 @@ func DescribeDnsGtmAvailableAlertGroup(client *Client, request *DescribeDnsGtmAv
 
 // Summary:
 //
-// Queries the details of an instance based on the specified instance ID.
+// Retrieves the details of an instance by instance ID.
 //
 // @param request - DescribeDnsGtmInstanceRequest
 //
@@ -5979,7 +5999,7 @@ func DescribeDnsGtmInstanceWithOptions(client *Client, request *DescribeDnsGtmIn
 
 // Summary:
 //
-// Queries the details of an instance based on the specified instance ID.
+// Retrieves the details of an instance by instance ID.
 //
 // @param request - DescribeDnsGtmInstanceRequest
 //
@@ -5997,7 +6017,7 @@ func DescribeDnsGtmInstance(client *Client, request *DescribeDnsGtmInstanceReque
 
 // Summary:
 //
-// Queries the details of an address pool by its ID.
+// Retrieves the details of an address pool by address pool ID.
 //
 // @param request - DescribeDnsGtmInstanceAddressPoolRequest
 //
@@ -6045,7 +6065,7 @@ func DescribeDnsGtmInstanceAddressPoolWithOptions(client *Client, request *Descr
 
 // Summary:
 //
-// Queries the details of an address pool by its ID.
+// Retrieves the details of an address pool by address pool ID.
 //
 // @param request - DescribeDnsGtmInstanceAddressPoolRequest
 //
@@ -6063,7 +6083,7 @@ func DescribeDnsGtmInstanceAddressPool(client *Client, request *DescribeDnsGtmIn
 
 // Summary:
 //
-// Retrieves the address pools of a Global Traffic Manager (GTM) instance.
+// Retrieves a list of address pools by GTM instance ID.
 //
 // @param request - DescribeDnsGtmInstanceAddressPoolsRequest
 //
@@ -6119,7 +6139,7 @@ func DescribeDnsGtmInstanceAddressPoolsWithOptions(client *Client, request *Desc
 
 // Summary:
 //
-// Retrieves the address pools of a Global Traffic Manager (GTM) instance.
+// Retrieves a list of address pools by GTM instance ID.
 //
 // @param request - DescribeDnsGtmInstanceAddressPoolsRequest
 //
@@ -6347,7 +6367,7 @@ func DescribeDnsGtmInstances(client *Client, request *DescribeDnsGtmInstancesReq
 
 // Summary:
 //
-// Queries the operation logs for an instance.
+// Retrieves a list of operation logs by instance ID.
 //
 // @param request - DescribeDnsGtmLogsRequest
 //
@@ -6415,7 +6435,7 @@ func DescribeDnsGtmLogsWithOptions(client *Client, request *DescribeDnsGtmLogsRe
 
 // Summary:
 //
-// Queries the operation logs for an instance.
+// Retrieves a list of operation logs by instance ID.
 //
 // @param request - DescribeDnsGtmLogsRequest
 //
@@ -6433,7 +6453,7 @@ func DescribeDnsGtmLogs(client *Client, request *DescribeDnsGtmLogsRequest) (_re
 
 // Summary:
 //
-// Queries the available configurations for DNS health checks.
+// Retrieves the configurable settings for DNS health checks.
 //
 // @param request - DescribeDnsGtmMonitorAvailableConfigRequest
 //
@@ -6477,7 +6497,7 @@ func DescribeDnsGtmMonitorAvailableConfigWithOptions(client *Client, request *De
 
 // Summary:
 //
-// Queries the available configurations for DNS health checks.
+// Retrieves the configurable settings for DNS health checks.
 //
 // @param request - DescribeDnsGtmMonitorAvailableConfigRequest
 //
@@ -6495,7 +6515,7 @@ func DescribeDnsGtmMonitorAvailableConfig(client *Client, request *DescribeDnsGt
 
 // Summary:
 //
-// Queries the health check configuration for an address pool.
+// Retrieves the health check configuration of an address pool.
 //
 // @param request - DescribeDnsGtmMonitorConfigRequest
 //
@@ -6543,7 +6563,7 @@ func DescribeDnsGtmMonitorConfigWithOptions(client *Client, request *DescribeDns
 
 // Summary:
 //
-// Queries the health check configuration for an address pool.
+// Retrieves the health check configuration of an address pool.
 //
 // @param request - DescribeDnsGtmMonitorConfigRequest
 //
@@ -6561,7 +6581,7 @@ func DescribeDnsGtmMonitorConfig(client *Client, request *DescribeDnsGtmMonitorC
 
 // Summary:
 //
-// Retrieves the details of a paid Alibaba Cloud DNS instance by its instance ID.
+// Retrieves the details of a paid Alibaba Cloud DNS instance based on the instance ID.
 //
 // @param request - DescribeDnsProductInstanceRequest
 //
@@ -6613,7 +6633,7 @@ func DescribeDnsProductInstanceWithOptions(client *Client, request *DescribeDnsP
 
 // Summary:
 //
-// Retrieves the details of a paid Alibaba Cloud DNS instance by its instance ID.
+// Retrieves the details of a paid Alibaba Cloud DNS instance based on the instance ID.
 //
 // @param request - DescribeDnsProductInstanceRequest
 //
@@ -6631,11 +6651,11 @@ func DescribeDnsProductInstance(client *Client, request *DescribeDnsProductInsta
 
 // Summary:
 //
-// Retrieves a list of paid DNS product instances that match the specified parameters.
+// Queries paid DNS product instances based on the specified parameters.
 //
 // Description:
 //
-// > **If the response does not contain a domain name, the Alibaba Cloud DNS instance is not associated with any domain names.**
+// > **If no domain name is included in the response parameters, it indicates that no domain name is bound to the Alibaba Cloud DNS product.**
 //
 // @param request - DescribeDnsProductInstancesRequest
 //
@@ -6707,11 +6727,11 @@ func DescribeDnsProductInstancesWithOptions(client *Client, request *DescribeDns
 
 // Summary:
 //
-// Retrieves a list of paid DNS product instances that match the specified parameters.
+// Queries paid DNS product instances based on the specified parameters.
 //
 // Description:
 //
-// > **If the response does not contain a domain name, the Alibaba Cloud DNS instance is not associated with any domain names.**
+// > **If no domain name is included in the response parameters, it indicates that no domain name is bound to the Alibaba Cloud DNS product.**
 //
 // @param request - DescribeDnsProductInstancesRequest
 //
@@ -7325,11 +7345,11 @@ func DescribeDomainGroups(client *Client, request *DescribeDomainGroupsRequest) 
 
 // Summary:
 //
-// Queries information about a specified domain name.
+// Queries the information about a specified domain name based on the parameter query.
 //
 // Description:
 //
-// In this example, the domain name is bound to an instance of Alibaba Cloud DNS Ultimate Edition. For more information about line enumeration, see the RecordLines response parameter.
+// In this example, the instance bound to the domain name is Enterprise Ultimate Edition. For line enumeration information, refer to the return value of RecordLines.
 //
 // @param request - DescribeDomainInfoRequest
 //
@@ -7381,11 +7401,11 @@ func DescribeDomainInfoWithOptions(client *Client, request *DescribeDomainInfoRe
 
 // Summary:
 //
-// Queries information about a specified domain name.
+// Queries the information about a specified domain name based on the parameter query.
 //
 // Description:
 //
-// In this example, the domain name is bound to an instance of Alibaba Cloud DNS Ultimate Edition. For more information about line enumeration, see the RecordLines response parameter.
+// In this example, the instance bound to the domain name is Enterprise Ultimate Edition. For line enumeration information, refer to the return value of RecordLines.
 //
 // @param request - DescribeDomainInfoRequest
 //
@@ -7403,7 +7423,7 @@ func DescribeDomainInfo(client *Client, request *DescribeDomainInfoRequest) (_re
 
 // Summary:
 //
-// Queries the operation logs for a domain name based on the specified parameters.
+// Queries the operation logs of a domain name based on the specified parameters.
 //
 // @param request - DescribeDomainLogsRequest
 //
@@ -7475,7 +7495,7 @@ func DescribeDomainLogsWithOptions(client *Client, request *DescribeDomainLogsRe
 
 // Summary:
 //
-// Queries the operation logs for a domain name based on the specified parameters.
+// Queries the operation logs of a domain name based on the specified parameters.
 //
 // @param request - DescribeDomainLogsRequest
 //
@@ -7775,7 +7795,7 @@ func DescribeDomainRecords(client *Client, request *DescribeDomainRecordsRequest
 
 // Summary:
 //
-// Queries the request volumes for all paid domain names in your account.
+// Queries the request volumes of all paid domain names under the account.
 //
 // @param request - DescribeDomainResolveStatisticsSummaryRequest
 //
@@ -7851,7 +7871,7 @@ func DescribeDomainResolveStatisticsSummaryWithOptions(client *Client, request *
 
 // Summary:
 //
-// Queries the request volumes for all paid domain names in your account.
+// Queries the request volumes of all paid domain names under the account.
 //
 // @param request - DescribeDomainResolveStatisticsSummaryRequest
 //
@@ -7869,11 +7889,11 @@ func DescribeDomainResolveStatisticsSummary(client *Client, request *DescribeDom
 
 // Summary:
 //
-// Queries the number of real-time requests for a specified primary domain name.
+// Queries the real-time request volume data for a specified primary domain name.
 //
 // Description:
 //
-// Real-time data is collected hourly.
+// The statistical dimension for real-time data is hourly.
 //
 // @param request - DescribeDomainStatisticsRequest
 //
@@ -7933,11 +7953,11 @@ func DescribeDomainStatisticsWithOptions(client *Client, request *DescribeDomain
 
 // Summary:
 //
-// Queries the number of real-time requests for a specified primary domain name.
+// Queries the real-time request volume data for a specified primary domain name.
 //
 // Description:
 //
-// Real-time data is collected hourly.
+// The statistical dimension for real-time data is hourly.
 //
 // @param request - DescribeDomainStatisticsRequest
 //
@@ -8045,17 +8065,17 @@ func DescribeDomainStatisticsSummary(client *Client, request *DescribeDomainStat
 
 // Summary:
 //
-// Queries a list of domain names based on specified parameters.
+// Queries the domain name list of the user based on a parameter query.
 //
 // Description:
 //
-// 1. You can specify a page number (PageNumber) and page size (PageSize) to retrieve a paginated list of domain names.
+// 1. You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.
 //
-// 2. You can specify a keyword (KeyWord) to query for domain names that contain the specified keyword.
+// 2. You can specify a keyword (KeyWord) to query domain names that contain the keyword.
 //
-// 3. By default, domain names are sorted in descending order of their creation time.
+// 3. By default, the domain name list is sorted in descending order of the time when the domain names were added.
 //
-// 4. You can specify a domain name group ID (GroupId) to query for domain names in a specific group. This lets you retrieve all domain names or only the domain names that are not assigned to a group.
+// 4. You can specify a domain name group ID (GroupId). All domain names represent all domains, and the default group represents domain names that are not assigned to any group.
 //
 // @param request - DescribeDomainsRequest
 //
@@ -8127,17 +8147,17 @@ func DescribeDomainsWithOptions(client *Client, request *DescribeDomainsRequest,
 
 // Summary:
 //
-// Queries a list of domain names based on specified parameters.
+// Queries the domain name list of the user based on a parameter query.
 //
 // Description:
 //
-// 1. You can specify a page number (PageNumber) and page size (PageSize) to retrieve a paginated list of domain names.
+// 1. You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.
 //
-// 2. You can specify a keyword (KeyWord) to query for domain names that contain the specified keyword.
+// 2. You can specify a keyword (KeyWord) to query domain names that contain the keyword.
 //
-// 3. By default, domain names are sorted in descending order of their creation time.
+// 3. By default, the domain name list is sorted in descending order of the time when the domain names were added.
 //
-// 4. You can specify a domain name group ID (GroupId) to query for domain names in a specific group. This lets you retrieve all domain names or only the domain names that are not assigned to a group.
+// 4. You can specify a domain name group ID (GroupId). All domain names represent all domains, and the default group represents domain names that are not assigned to any group.
 //
 // @param request - DescribeDomainsRequest
 //
@@ -8155,7 +8175,7 @@ func DescribeDomains(client *Client, request *DescribeDomainsRequest) (_result *
 
 // Summary:
 //
-// Queries the access policies for an instance.
+// Queries the access policies of the current instance.
 //
 // @param request - DescribeGtmAccessStrategiesRequest
 //
@@ -8211,7 +8231,7 @@ func DescribeGtmAccessStrategiesWithOptions(client *Client, request *DescribeGtm
 
 // Summary:
 //
-// Queries the access policies for an instance.
+// Queries the access policies of the current instance.
 //
 // @param request - DescribeGtmAccessStrategiesRequest
 //
@@ -8229,7 +8249,7 @@ func DescribeGtmAccessStrategies(client *Client, request *DescribeGtmAccessStrat
 
 // Summary:
 //
-// Queries the details of an access policy based on the policy ID.
+// Retrieves the details of an access policy based on the policy ID.
 //
 // @param request - DescribeGtmAccessStrategyRequest
 //
@@ -8277,7 +8297,7 @@ func DescribeGtmAccessStrategyWithOptions(client *Client, request *DescribeGtmAc
 
 // Summary:
 //
-// Queries the details of an access policy based on the policy ID.
+// Retrieves the details of an access policy based on the policy ID.
 //
 // @param request - DescribeGtmAccessStrategyRequest
 //
@@ -8361,7 +8381,7 @@ func DescribeGtmAccessStrategyAvailableConfig(client *Client, request *DescribeG
 
 // Summary:
 //
-// Queries the list of available alert contact groups for a Global Traffic Manager (GTM) instance.
+// Retrieves the list of available alert groups for a GTM instance.
 //
 // @param request - DescribeGtmAvailableAlertGroupRequest
 //
@@ -8405,7 +8425,7 @@ func DescribeGtmAvailableAlertGroupWithOptions(client *Client, request *Describe
 
 // Summary:
 //
-// Queries the list of available alert contact groups for a Global Traffic Manager (GTM) instance.
+// Retrieves the list of available alert groups for a GTM instance.
 //
 // @param request - DescribeGtmAvailableAlertGroupRequest
 //
@@ -8423,7 +8443,7 @@ func DescribeGtmAvailableAlertGroup(client *Client, request *DescribeGtmAvailabl
 
 // Summary:
 //
-// Queries the details of a Global Traffic Manager (GTM) instance.
+// Retrieves the details of a GTM instance.
 //
 // @param request - DescribeGtmInstanceRequest
 //
@@ -8475,7 +8495,7 @@ func DescribeGtmInstanceWithOptions(client *Client, request *DescribeGtmInstance
 
 // Summary:
 //
-// Queries the details of a Global Traffic Manager (GTM) instance.
+// Retrieves the details of a GTM instance.
 //
 // @param request - DescribeGtmInstanceRequest
 //
@@ -8493,7 +8513,7 @@ func DescribeGtmInstance(client *Client, request *DescribeGtmInstanceRequest) (_
 
 // Summary:
 //
-// Describes the details of an address pool.
+// Retrieves the details of an address pool.
 //
 // @param request - DescribeGtmInstanceAddressPoolRequest
 //
@@ -8541,7 +8561,7 @@ func DescribeGtmInstanceAddressPoolWithOptions(client *Client, request *Describe
 
 // Summary:
 //
-// Describes the details of an address pool.
+// Retrieves the details of an address pool.
 //
 // @param request - DescribeGtmInstanceAddressPoolRequest
 //
@@ -8559,7 +8579,7 @@ func DescribeGtmInstanceAddressPool(client *Client, request *DescribeGtmInstance
 
 // Summary:
 //
-// Describes the address pools of a Global Traffic Manager (GTM) instance.
+// Retrieves the address pools of a Global Traffic Manager (GTM) instance.
 //
 // @param request - DescribeGtmInstanceAddressPoolsRequest
 //
@@ -8615,7 +8635,7 @@ func DescribeGtmInstanceAddressPoolsWithOptions(client *Client, request *Describ
 
 // Summary:
 //
-// Describes the address pools of a Global Traffic Manager (GTM) instance.
+// Retrieves the address pools of a Global Traffic Manager (GTM) instance.
 //
 // @param request - DescribeGtmInstanceAddressPoolsRequest
 //
@@ -8633,7 +8653,7 @@ func DescribeGtmInstanceAddressPools(client *Client, request *DescribeGtmInstanc
 
 // Summary:
 //
-// Queries the current status of an instance.
+// Retrieves the current status of an instance.
 //
 // @param request - DescribeGtmInstanceStatusRequest
 //
@@ -8681,7 +8701,7 @@ func DescribeGtmInstanceStatusWithOptions(client *Client, request *DescribeGtmIn
 
 // Summary:
 //
-// Queries the current status of an instance.
+// Retrieves the current status of an instance.
 //
 // @param request - DescribeGtmInstanceStatusRequest
 //
@@ -8765,7 +8785,7 @@ func DescribeGtmInstanceSystemCname(client *Client, request *DescribeGtmInstance
 
 // Summary:
 //
-// Queries Global Traffic Manager (GTM) instances.
+// Queries the list of Global Traffic Manager (GTM) instances.
 //
 // @param request - DescribeGtmInstancesRequest
 //
@@ -8829,7 +8849,7 @@ func DescribeGtmInstancesWithOptions(client *Client, request *DescribeGtmInstanc
 
 // Summary:
 //
-// Queries Global Traffic Manager (GTM) instances.
+// Queries the list of Global Traffic Manager (GTM) instances.
 //
 // @param request - DescribeGtmInstancesRequest
 //
@@ -8847,7 +8867,7 @@ func DescribeGtmInstances(client *Client, request *DescribeGtmInstancesRequest) 
 
 // Summary:
 //
-// Queries a list of logs.
+// Retrieves a list of logs.
 //
 // @param request - DescribeGtmLogsRequest
 //
@@ -8915,7 +8935,7 @@ func DescribeGtmLogsWithOptions(client *Client, request *DescribeGtmLogsRequest,
 
 // Summary:
 //
-// Queries a list of logs.
+// Retrieves a list of logs.
 //
 // @param request - DescribeGtmLogsRequest
 //
@@ -8995,7 +9015,7 @@ func DescribeGtmMonitorAvailableConfig(client *Client, request *DescribeGtmMonit
 
 // Summary:
 //
-// Retrieves the health check configuration for an address pool.
+// Retrieves the health check configuration of an address pool.
 //
 // @param request - DescribeGtmMonitorConfigRequest
 //
@@ -9043,7 +9063,7 @@ func DescribeGtmMonitorConfigWithOptions(client *Client, request *DescribeGtmMon
 
 // Summary:
 //
-// Retrieves the health check configuration for an address pool.
+// Retrieves the health check configuration of an address pool.
 //
 // @param request - DescribeGtmMonitorConfigRequest
 //
@@ -9061,7 +9081,7 @@ func DescribeGtmMonitorConfig(client *Client, request *DescribeGtmMonitorConfigR
 
 // Summary:
 //
-// Retrieves the details of a disaster recovery plan.
+// Queries the details of a disaster recovery plan.
 //
 // @param request - DescribeGtmRecoveryPlanRequest
 //
@@ -9109,7 +9129,7 @@ func DescribeGtmRecoveryPlanWithOptions(client *Client, request *DescribeGtmReco
 
 // Summary:
 //
-// Retrieves the details of a disaster recovery plan.
+// Queries the details of a disaster recovery plan.
 //
 // @param request - DescribeGtmRecoveryPlanRequest
 //
@@ -9127,7 +9147,7 @@ func DescribeGtmRecoveryPlan(client *Client, request *DescribeGtmRecoveryPlanReq
 
 // Summary:
 //
-// Describes the available configurations for a disaster recovery plan.
+// Retrieves the available configurations for a disaster recovery plan.
 //
 // @param request - DescribeGtmRecoveryPlanAvailableConfigRequest
 //
@@ -9171,7 +9191,7 @@ func DescribeGtmRecoveryPlanAvailableConfigWithOptions(client *Client, request *
 
 // Summary:
 //
-// Describes the available configurations for a disaster recovery plan.
+// Retrieves the available configurations for a disaster recovery plan.
 //
 // @param request - DescribeGtmRecoveryPlanAvailableConfigRequest
 //
@@ -9189,7 +9209,7 @@ func DescribeGtmRecoveryPlanAvailableConfig(client *Client, request *DescribeGtm
 
 // Summary:
 //
-// Queries a list of disaster recovery plans.
+// Retrieves a list of disaster recovery plans.
 //
 // @param request - DescribeGtmRecoveryPlansRequest
 //
@@ -9245,7 +9265,7 @@ func DescribeGtmRecoveryPlansWithOptions(client *Client, request *DescribeGtmRec
 
 // Summary:
 //
-// Queries a list of disaster recovery plans.
+// Retrieves a list of disaster recovery plans.
 //
 // @param request - DescribeGtmRecoveryPlansRequest
 //
@@ -9263,7 +9283,7 @@ func DescribeGtmRecoveryPlans(client *Client, request *DescribeGtmRecoveryPlansR
 
 // Summary:
 //
-// Retrieves a list of domain names that are attached to an instance.
+// Retrieves the list of domain names bound to an instance.
 //
 // @param request - DescribeInstanceDomainsRequest
 //
@@ -9323,7 +9343,7 @@ func DescribeInstanceDomainsWithOptions(client *Client, request *DescribeInstanc
 
 // Summary:
 //
-// Retrieves a list of domain names that are attached to an instance.
+// Retrieves the list of domain names bound to an instance.
 //
 // @param request - DescribeInstanceDomainsRequest
 //
@@ -9341,11 +9361,11 @@ func DescribeInstanceDomains(client *Client, request *DescribeInstanceDomainsReq
 
 // Summary:
 //
-// Retrieves a global overview of statistics for public authoritative DNS.
+// Queries the global overview of public authoritative resolution statistics.
 //
 // Description:
 //
-// Real-time data is aggregated hourly.
+// Only customers who are added to the whitelist can call this API operation. If you need to use this API operation, contact your Alibaba Cloud account manager or apply for whitelist access by submitting a ticket.
 //
 // @param request - DescribeInterAuthStatisticsGlobalOverviewRequest
 //
@@ -9401,11 +9421,11 @@ func DescribeInterAuthStatisticsGlobalOverviewWithOptions(client *Client, reques
 
 // Summary:
 //
-// Retrieves a global overview of statistics for public authoritative DNS.
+// Queries the global overview of public authoritative resolution statistics.
 //
 // Description:
 //
-// Real-time data is aggregated hourly.
+// Only customers who are added to the whitelist can call this API operation. If you need to use this API operation, contact your Alibaba Cloud account manager or apply for whitelist access by submitting a ticket.
 //
 // @param request - DescribeInterAuthStatisticsGlobalOverviewRequest
 //
@@ -9423,11 +9443,13 @@ func DescribeInterAuthStatisticsGlobalOverview(client *Client, request *Describe
 
 // Summary:
 //
-// # Historical statistics for public authoritative DNS resolution
+// Queries the trends of public network authoritative parse statistics.
 //
 // Description:
 //
-// Real-time data statistics are aggregated hourly.
+// - The statistical dimension for real-time data is hourly.
+//
+// - This API operation can only be invoked by customers added to the whitelist. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
 //
 // @param request - DescribeInterAuthStatisticsHistoryRequest
 //
@@ -9495,11 +9517,13 @@ func DescribeInterAuthStatisticsHistoryWithOptions(client *Client, request *Desc
 
 // Summary:
 //
-// # Historical statistics for public authoritative DNS resolution
+// Queries the trends of public network authoritative parse statistics.
 //
 // Description:
 //
-// Real-time data statistics are aggregated hourly.
+// - The statistical dimension for real-time data is hourly.
+//
+// - This API operation can only be invoked by customers added to the whitelist. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
 //
 // @param request - DescribeInterAuthStatisticsHistoryRequest
 //
@@ -9517,11 +9541,13 @@ func DescribeInterAuthStatisticsHistory(client *Client, request *DescribeInterAu
 
 // Summary:
 //
-// Queries the summary list of public authoritative parse statistics.
+// Queries the summary list of statistics information for public authoritative resolution.
 //
 // Description:
 //
-// Real-time data is aggregated by hour.
+// - The statistical dimension for real-time data is by hour.
+//
+// - This API operation can only be invoked by customers who have been added to the whitelist. If you need to use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
 //
 // @param request - DescribeInterAuthStatisticsSummaryRequest
 //
@@ -9617,11 +9643,13 @@ func DescribeInterAuthStatisticsSummaryWithOptions(client *Client, request *Desc
 
 // Summary:
 //
-// Queries the summary list of public authoritative parse statistics.
+// Queries the summary list of statistics information for public authoritative resolution.
 //
 // Description:
 //
-// Real-time data is aggregated by hour.
+// - The statistical dimension for real-time data is by hour.
+//
+// - This API operation can only be invoked by customers who have been added to the whitelist. If you need to use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
 //
 // @param request - DescribeInterAuthStatisticsSummaryRequest
 //
@@ -9639,7 +9667,11 @@ func DescribeInterAuthStatisticsSummary(client *Client, request *DescribeInterAu
 
 // Summary:
 //
-// Retrieves a zone-level overview of statistics for public authoritative DNS.
+// Retrieves the zone dimension overview of statistics information for public authoritative resolution.
+//
+// Description:
+//
+// Only customers who have been added to the whitelist can invoke this API operation. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
 //
 // @param request - DescribeInterAuthStatisticsZoneOverviewRequest
 //
@@ -9691,7 +9723,11 @@ func DescribeInterAuthStatisticsZoneOverviewWithOptions(client *Client, request 
 
 // Summary:
 //
-// Retrieves a zone-level overview of statistics for public authoritative DNS.
+// Retrieves the zone dimension overview of statistics information for public authoritative resolution.
+//
+// Description:
+//
+// Only customers who have been added to the whitelist can invoke this API operation. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
 //
 // @param request - DescribeInterAuthStatisticsZoneOverviewRequest
 //
@@ -9709,7 +9745,7 @@ func DescribeInterAuthStatisticsZoneOverview(client *Client, request *DescribeIn
 
 // Summary:
 //
-// # Query parsing logs
+// Queries DNS resolution logs.
 //
 // @param request - DescribeInternetDnsLogsRequest
 //
@@ -9793,7 +9829,7 @@ func DescribeInternetDnsLogsWithOptions(client *Client, request *DescribeInterne
 
 // Summary:
 //
-// # Query parsing logs
+// Queries DNS resolution logs.
 //
 // @param request - DescribeInternetDnsLogsRequest
 //
@@ -9811,7 +9847,7 @@ func DescribeInternetDnsLogs(client *Client, request *DescribeInternetDnsLogsReq
 
 // Summary:
 //
-// Queries the list of cache refresh instances.
+// Queries a list of cache refresh plans.
 //
 // @param request - DescribeIspFlushCacheInstancesRequest
 //
@@ -9883,7 +9919,7 @@ func DescribeIspFlushCacheInstancesWithOptions(client *Client, request *Describe
 
 // Summary:
 //
-// Queries the list of cache refresh instances.
+// Queries a list of cache refresh plans.
 //
 // @param request - DescribeIspFlushCacheInstancesRequest
 //
@@ -9901,7 +9937,7 @@ func DescribeIspFlushCacheInstances(client *Client, request *DescribeIspFlushCac
 
 // Summary:
 //
-// Retrieves the remaining number of cache refresh operations available.
+// Retrieves the remaining cache refresh quota.
 //
 // @param request - DescribeIspFlushCacheRemainQuotaRequest
 //
@@ -9945,7 +9981,7 @@ func DescribeIspFlushCacheRemainQuotaWithOptions(client *Client, request *Descri
 
 // Summary:
 //
-// Retrieves the remaining number of cache refresh operations available.
+// Retrieves the remaining cache refresh quota.
 //
 // @param request - DescribeIspFlushCacheRemainQuotaRequest
 //
@@ -9963,7 +9999,7 @@ func DescribeIspFlushCacheRemainQuota(client *Client, request *DescribeIspFlushC
 
 // Summary:
 //
-// Queries the details of a cache flush task.
+// Retrieves the details of a cache refresh task.
 //
 // @param request - DescribeIspFlushCacheTaskRequest
 //
@@ -10011,7 +10047,7 @@ func DescribeIspFlushCacheTaskWithOptions(client *Client, request *DescribeIspFl
 
 // Summary:
 //
-// Queries the details of a cache flush task.
+// Retrieves the details of a cache refresh task.
 //
 // @param request - DescribeIspFlushCacheTaskRequest
 //
@@ -10029,7 +10065,7 @@ func DescribeIspFlushCacheTask(client *Client, request *DescribeIspFlushCacheTas
 
 // Summary:
 //
-// Queries the list of cache refresh tasks.
+// Retrieves a list of cache refresh tasks.
 //
 // @param request - DescribeIspFlushCacheTasksRequest
 //
@@ -10101,7 +10137,7 @@ func DescribeIspFlushCacheTasksWithOptions(client *Client, request *DescribeIspF
 
 // Summary:
 //
-// Queries the list of cache refresh tasks.
+// Retrieves a list of cache refresh tasks.
 //
 // @param request - DescribeIspFlushCacheTasksRequest
 //
@@ -10119,7 +10155,7 @@ func DescribeIspFlushCacheTasks(client *Client, request *DescribeIspFlushCacheTa
 
 // Summary:
 //
-// Queries the overview of Public DNS user data.
+// Retrieves an overview of Public DNS user data.
 //
 // @param request - DescribePdnsAccountSummaryRequest
 //
@@ -10171,7 +10207,7 @@ func DescribePdnsAccountSummaryWithOptions(client *Client, request *DescribePdns
 
 // Summary:
 //
-// Queries the overview of Public DNS user data.
+// Retrieves an overview of Public DNS user data.
 //
 // @param request - DescribePdnsAccountSummaryRequest
 //
@@ -10189,7 +10225,7 @@ func DescribePdnsAccountSummary(client *Client, request *DescribePdnsAccountSumm
 
 // Summary:
 //
-// # Query the details of a public DNS AppKey
+// Retrieves the details of a Public DNS AppKey.
 //
 // @param request - DescribePdnsAppKeyRequest
 //
@@ -10241,7 +10277,7 @@ func DescribePdnsAppKeyWithOptions(client *Client, request *DescribePdnsAppKeyRe
 
 // Summary:
 //
-// # Query the details of a public DNS AppKey
+// Retrieves the details of a Public DNS AppKey.
 //
 // @param request - DescribePdnsAppKeyRequest
 //
@@ -10259,7 +10295,7 @@ func DescribePdnsAppKey(client *Client, request *DescribePdnsAppKeyRequest) (_re
 
 // Summary:
 //
-// # Queries the list of AppKeys of Public DNS
+// Retrieves the list of Public DNS AppKeys.
 //
 // @param request - DescribePdnsAppKeysRequest
 //
@@ -10303,7 +10339,7 @@ func DescribePdnsAppKeysWithOptions(client *Client, request *DescribePdnsAppKeys
 
 // Summary:
 //
-// # Queries the list of AppKeys of Public DNS
+// Retrieves the list of Public DNS AppKeys.
 //
 // @param request - DescribePdnsAppKeysRequest
 //
@@ -10321,7 +10357,7 @@ func DescribePdnsAppKeys(client *Client, request *DescribePdnsAppKeysRequest) (_
 
 // Summary:
 //
-// Queries the operation log list of Public DNS.
+// Queries the list of operation logs for Public DNS.
 //
 // @param request - DescribePdnsOperateLogsRequest
 //
@@ -10393,7 +10429,7 @@ func DescribePdnsOperateLogsWithOptions(client *Client, request *DescribePdnsOpe
 
 // Summary:
 //
-// Queries the operation log list of Public DNS.
+// Queries the list of operation logs for Public DNS.
 //
 // @param request - DescribePdnsOperateLogsRequest
 //
@@ -10493,7 +10529,7 @@ func DescribePdnsRequestStatistic(client *Client, request *DescribePdnsRequestSt
 
 // Summary:
 //
-// Queries the request statistics for a specified subdomain.
+// Queries the request volume statistics for a specified subdomain.
 //
 // @param request - DescribePdnsRequestStatisticsRequest
 //
@@ -10565,7 +10601,7 @@ func DescribePdnsRequestStatisticsWithOptions(client *Client, request *DescribeP
 
 // Summary:
 //
-// Queries the request statistics for a specified subdomain.
+// Queries the request volume statistics for a specified subdomain.
 //
 // @param request - DescribePdnsRequestStatisticsRequest
 //
@@ -10583,7 +10619,7 @@ func DescribePdnsRequestStatistics(client *Client, request *DescribePdnsRequestS
 
 // Summary:
 //
-// Queries the list of Public DNS threat logs.
+// Retrieves the list of public DNS threat logs.
 //
 // @param request - DescribePdnsThreatLogsRequest
 //
@@ -10659,7 +10695,7 @@ func DescribePdnsThreatLogsWithOptions(client *Client, request *DescribePdnsThre
 
 // Summary:
 //
-// Queries the list of Public DNS threat logs.
+// Retrieves the list of public DNS threat logs.
 //
 // @param request - DescribePdnsThreatLogsRequest
 //
@@ -10677,7 +10713,7 @@ func DescribePdnsThreatLogs(client *Client, request *DescribePdnsThreatLogsReque
 
 // Summary:
 //
-// Retrieves Public DNS threat statistics.
+// Retrieves threat statistics for Public DNS.
 //
 // @param request - DescribePdnsThreatStatisticRequest
 //
@@ -10733,7 +10769,7 @@ func DescribePdnsThreatStatisticWithOptions(client *Client, request *DescribePdn
 
 // Summary:
 //
-// Retrieves Public DNS threat statistics.
+// Retrieves threat statistics for Public DNS.
 //
 // @param request - DescribePdnsThreatStatisticRequest
 //
@@ -10751,7 +10787,7 @@ func DescribePdnsThreatStatistic(client *Client, request *DescribePdnsThreatStat
 
 // Summary:
 //
-// Retrieves the public DNS threat statistics list.
+// Retrieves the list of Public DNS threat statistics.
 //
 // @param request - DescribePdnsThreatStatisticsRequest
 //
@@ -10843,7 +10879,7 @@ func DescribePdnsThreatStatisticsWithOptions(client *Client, request *DescribePd
 
 // Summary:
 //
-// Retrieves the public DNS threat statistics list.
+// Retrieves the list of Public DNS threat statistics.
 //
 // @param request - DescribePdnsThreatStatisticsRequest
 //
@@ -10861,7 +10897,17 @@ func DescribePdnsThreatStatistics(client *Client, request *DescribePdnsThreatSta
 
 // Summary:
 //
-// Retrieves the list of Public DNS UDP IP address ranges.
+// Retrieves the list of IP address segments bound to an enterprise recursive gateway.
+//
+// Description:
+//
+// 1. You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.
+//
+// 2. You can specify a keyword (KeyWord) to query domain names that contain the keyword.
+//
+// 3. By default, the domain name list is sorted by the time when domain names were added, from the most recent to the earliest.
+//
+// 4. You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.
 //
 // @param request - DescribePdnsUdpIpSegmentsRequest
 //
@@ -10913,7 +10959,17 @@ func DescribePdnsUdpIpSegmentsWithOptions(client *Client, request *DescribePdnsU
 
 // Summary:
 //
-// Retrieves the list of Public DNS UDP IP address ranges.
+// Retrieves the list of IP address segments bound to an enterprise recursive gateway.
+//
+// Description:
+//
+// 1. You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.
+//
+// 2. You can specify a keyword (KeyWord) to query domain names that contain the keyword.
+//
+// 3. By default, the domain name list is sorted by the time when domain names were added, from the most recent to the earliest.
+//
+// 4. You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.
 //
 // @param request - DescribePdnsUdpIpSegmentsRequest
 //
@@ -10931,7 +10987,7 @@ func DescribePdnsUdpIpSegments(client *Client, request *DescribePdnsUdpIpSegment
 
 // Summary:
 //
-// Retrieves user information for Public DNS.
+// Retrieves the user information of Public DNS.
 //
 // @param request - DescribePdnsUserInfoRequest
 //
@@ -10975,7 +11031,7 @@ func DescribePdnsUserInfoWithOptions(client *Client, request *DescribePdnsUserIn
 
 // Summary:
 //
-// Retrieves user information for Public DNS.
+// Retrieves the user information of Public DNS.
 //
 // @param request - DescribePdnsUserInfoRequest
 //
@@ -10993,7 +11049,7 @@ func DescribePdnsUserInfo(client *Client, request *DescribePdnsUserInfoRequest) 
 
 // Summary:
 //
-// Queries the operation logs for the DNS records of a domain name.
+// Retrieves the DNS record operation logs for a domain name based on the specified parameters.
 //
 // @param request - DescribeRecordLogsRequest
 //
@@ -11065,7 +11121,7 @@ func DescribeRecordLogsWithOptions(client *Client, request *DescribeRecordLogsRe
 
 // Summary:
 //
-// Queries the operation logs for the DNS records of a domain name.
+// Retrieves the DNS record operation logs for a domain name based on the specified parameters.
 //
 // @param request - DescribeRecordLogsRequest
 //
@@ -11275,7 +11331,7 @@ func DescribeRecordStatistics(client *Client, request *DescribeRecordStatisticsR
 
 // Summary:
 //
-// Queries statistics on the request volume for all subdomains of a specified domain name.
+// Queries the request volume statistics for all subdomains under a specified domain name.
 //
 // @param request - DescribeRecordStatisticsSummaryRequest
 //
@@ -11355,7 +11411,7 @@ func DescribeRecordStatisticsSummaryWithOptions(client *Client, request *Describ
 
 // Summary:
 //
-// Queries statistics on the request volume for all subdomains of a specified domain name.
+// Queries the request volume statistics for all subdomains under a specified domain name.
 //
 // @param request - DescribeRecordStatisticsSummaryRequest
 //
@@ -11373,7 +11429,7 @@ func DescribeRecordStatisticsSummary(client *Client, request *DescribeRecordStat
 
 // Summary:
 //
-// Describes a built-in authoritative DNS record used for recursive resolution.
+// Queries the details of built-in authoritative resolution parse records in HTTPDNS.
 //
 // @param request - DescribeRecursionRecordRequest
 //
@@ -11417,7 +11473,7 @@ func DescribeRecursionRecordWithOptions(client *Client, request *DescribeRecursi
 
 // Summary:
 //
-// Describes a built-in authoritative DNS record used for recursive resolution.
+// Queries the details of built-in authoritative resolution parse records in HTTPDNS.
 //
 // @param request - DescribeRecursionRecordRequest
 //
@@ -11435,11 +11491,11 @@ func DescribeRecursionRecord(client *Client, request *DescribeRecursionRecordReq
 
 // Summary:
 //
-// Queries the details of an authoritative zone for recursive resolution.
+// Queries the details of a built-in authoritative zone in HTTPDNS.
 //
 // Description:
 //
-// Real-time data is measured hourly.
+// Real-time data is aggregated on an hourly basis.
 //
 // @param request - DescribeRecursionZoneRequest
 //
@@ -11483,11 +11539,11 @@ func DescribeRecursionZoneWithOptions(client *Client, request *DescribeRecursion
 
 // Summary:
 //
-// Queries the details of an authoritative zone for recursive resolution.
+// Queries the details of a built-in authoritative zone in HTTPDNS.
 //
 // Description:
 //
-// Real-time data is measured hourly.
+// Real-time data is aggregated on an hourly basis.
 //
 // @param request - DescribeRecursionZoneRequest
 //
@@ -11505,7 +11561,7 @@ func DescribeRecursionZone(client *Client, request *DescribeRecursionZoneRequest
 
 // Summary:
 //
-// Retrieves all DNS records for a specific subdomain based on the specified parameters.
+// Queries all DNS records for a specified subdomain based on the input parameters.
 //
 // @param request - DescribeSubDomainRecordsRequest
 //
@@ -11577,7 +11633,7 @@ func DescribeSubDomainRecordsWithOptions(client *Client, request *DescribeSubDom
 
 // Summary:
 //
-// Retrieves all DNS records for a specific subdomain based on the specified parameters.
+// Queries all DNS records for a specified subdomain based on the input parameters.
 //
 // @param request - DescribeSubDomainRecordsRequest
 //
@@ -11595,7 +11651,7 @@ func DescribeSubDomainRecords(client *Client, request *DescribeSubDomainRecordsR
 
 // Summary:
 //
-// Queries all lines supported by Cloud DNS.
+// Queries all resolution lines supported by Alibaba Cloud DNS.
 //
 // @param request - DescribeSupportLinesRequest
 //
@@ -11647,7 +11703,7 @@ func DescribeSupportLinesWithOptions(client *Client, request *DescribeSupportLin
 
 // Summary:
 //
-// Queries all lines supported by Cloud DNS.
+// Queries all resolution lines supported by Alibaba Cloud DNS.
 //
 // @param request - DescribeSupportLinesRequest
 //
@@ -11739,7 +11795,7 @@ func DescribeTags(client *Client, request *DescribeTagsRequest) (_result *Descri
 
 // Summary:
 //
-// Queries the domain names transferred between accounts based on the specified input parameters.
+// Queries the list of cross-account DNS transfers based on the specified parameters.
 //
 // @param request - DescribeTransferDomainsRequest
 //
@@ -11807,7 +11863,7 @@ func DescribeTransferDomainsWithOptions(client *Client, request *DescribeTransfe
 
 // Summary:
 //
-// Queries the domain names transferred between accounts based on the specified input parameters.
+// Queries the list of cross-account DNS transfers based on the specified parameters.
 //
 // @param request - DescribeTransferDomainsRequest
 //
@@ -12043,7 +12099,7 @@ func GetTxtRecordForVerify(client *Client, request *GetTxtRecordForVerifyRequest
 
 // Summary:
 //
-// Queries the list of Agent registration information.
+// Queries a list of agent registration records.
 //
 // @param request - ListAtiAgentRegisterInfosRequest
 //
@@ -12123,7 +12179,7 @@ func ListAtiAgentRegisterInfosWithOptions(client *Client, request *ListAtiAgentR
 
 // Summary:
 //
-// Queries the list of Agent registration information.
+// Queries a list of agent registration records.
 //
 // @param request - ListAtiAgentRegisterInfosRequest
 //
@@ -12601,6 +12657,10 @@ func ListCloudGtmAlertLogs(client *Client, request *ListCloudGtmAlertLogsRequest
 	return _result, _err
 }
 
+// Summary:
+//
+// Retrieves the list of alert groups available to the user.
+//
 // @param request - ListCloudGtmAvailableAlertGroupsRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -12641,6 +12701,10 @@ func ListCloudGtmAvailableAlertGroupsWithOptions(client *Client, request *ListCl
 	return _result, _err
 }
 
+// Summary:
+//
+// Retrieves the list of alert groups available to the user.
+//
 // @param request - ListCloudGtmAvailableAlertGroupsRequest
 //
 // @return ListCloudGtmAvailableAlertGroupsResponse
@@ -12657,7 +12721,7 @@ func ListCloudGtmAvailableAlertGroups(client *Client, request *ListCloudGtmAvail
 
 // Summary:
 //
-// Retrieves a list of instance configurations that contain access domain names and address pool information.
+// Queries the list of instance configurations, including access domain names and address pool information.
 //
 // @param request - ListCloudGtmInstanceConfigsRequest
 //
@@ -12733,7 +12797,7 @@ func ListCloudGtmInstanceConfigsWithOptions(client *Client, request *ListCloudGt
 
 // Summary:
 //
-// Retrieves a list of instance configurations that contain access domain names and address pool information.
+// Queries the list of instance configurations, including access domain names and address pool information.
 //
 // @param request - ListCloudGtmInstanceConfigsRequest
 //
@@ -12751,7 +12815,7 @@ func ListCloudGtmInstanceConfigs(client *Client, request *ListCloudGtmInstanceCo
 
 // Summary:
 //
-// Retrieves a list of GTM 3.0 instances based on the specified parameters.
+// Retrieves a list of Global Traffic Manager (GTM) 3.0 instances based on the specified parameters.
 //
 // @param request - ListCloudGtmInstancesRequest
 //
@@ -12819,7 +12883,7 @@ func ListCloudGtmInstancesWithOptions(client *Client, request *ListCloudGtmInsta
 
 // Summary:
 //
-// Retrieves a list of GTM 3.0 instances based on the specified parameters.
+// Retrieves a list of Global Traffic Manager (GTM) 3.0 instances based on the specified parameters.
 //
 // @param request - ListCloudGtmInstancesRequest
 //
@@ -12837,7 +12901,7 @@ func ListCloudGtmInstances(client *Client, request *ListCloudGtmInstancesRequest
 
 // Summary:
 //
-// Lists the health check monitoring nodes based on the specified input parameters.
+// Queries the list of health check probe nodes based on the specified parameters.
 //
 // @param request - ListCloudGtmMonitorNodesRequest
 //
@@ -12885,7 +12949,7 @@ func ListCloudGtmMonitorNodesWithOptions(client *Client, request *ListCloudGtmMo
 
 // Summary:
 //
-// Lists the health check monitoring nodes based on the specified input parameters.
+// Queries the list of health check probe nodes based on the specified parameters.
 //
 // @param request - ListCloudGtmMonitorNodesRequest
 //
@@ -12903,7 +12967,7 @@ func ListCloudGtmMonitorNodes(client *Client, request *ListCloudGtmMonitorNodesR
 
 // Summary:
 //
-// Queries health check templates based on the specified parameters.
+// Queries a list of health probe templates based on the specified parameters.
 //
 // @param request - ListCloudGtmMonitorTemplatesRequest
 //
@@ -12967,7 +13031,7 @@ func ListCloudGtmMonitorTemplatesWithOptions(client *Client, request *ListCloudG
 
 // Summary:
 //
-// Queries health check templates based on the specified parameters.
+// Queries a list of health probe templates based on the specified parameters.
 //
 // @param request - ListCloudGtmMonitorTemplatesRequest
 //
@@ -12985,7 +13049,7 @@ func ListCloudGtmMonitorTemplates(client *Client, request *ListCloudGtmMonitorTe
 
 // Summary:
 //
-// Lists the built-in authoritative records for recursive resolution.
+// Queries the built-in authoritative resolution parse records of HTTPDNS.
 //
 // @param request - ListRecursionRecordsRequest
 //
@@ -13073,7 +13137,7 @@ func ListRecursionRecordsWithOptions(client *Client, request *ListRecursionRecor
 
 // Summary:
 //
-// Lists the built-in authoritative records for recursive resolution.
+// Queries the built-in authoritative resolution parse records of HTTPDNS.
 //
 // @param request - ListRecursionRecordsRequest
 //
@@ -13091,17 +13155,17 @@ func ListRecursionRecords(client *Client, request *ListRecursionRecordsRequest) 
 
 // Summary:
 //
-// Queries the zones that are used for recursive resolution of built-in authoritative domain names.
+// Queries the built-in authoritative zones of HTTPDNS.
 //
 // Description:
 //
-// - Specify at least ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) in your request to identify the resources to retrieve.
+// - Specify at least one of the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameters in the request to determine the objects to retrieve.
 //
-// - Tag.N is a resource tag that consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. An error is returned if you specify only Tag.N.Value.
+// - Tag.N is a tag of a resource and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is reported.
 //
-// - If you specify both Tag.N and ResourceId.N to filter resources, only the resources that are specified by ResourceId.N and match all the specified key-value pairs are returned.
+// - If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N parameter must meet all the specified tag key-value pairs.
 //
-// - If you specify multiple tag key-value pairs, the resources that match all of them are returned.
+// - If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.
 //
 // @param request - ListRecursionZonesRequest
 //
@@ -13165,17 +13229,17 @@ func ListRecursionZonesWithOptions(client *Client, request *ListRecursionZonesRe
 
 // Summary:
 //
-// Queries the zones that are used for recursive resolution of built-in authoritative domain names.
+// Queries the built-in authoritative zones of HTTPDNS.
 //
 // Description:
 //
-// - Specify at least ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) in your request to identify the resources to retrieve.
+// - Specify at least one of the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameters in the request to determine the objects to retrieve.
 //
-// - Tag.N is a resource tag that consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. An error is returned if you specify only Tag.N.Value.
+// - Tag.N is a tag of a resource and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is reported.
 //
-// - If you specify both Tag.N and ResourceId.N to filter resources, only the resources that are specified by ResourceId.N and match all the specified key-value pairs are returned.
+// - If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N parameter must meet all the specified tag key-value pairs.
 //
-// - If you specify multiple tag key-value pairs, the resources that match all of them are returned.
+// - If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.
 //
 // @param request - ListRecursionZonesRequest
 //
@@ -13513,11 +13577,11 @@ func MoveGtmResourceGroup(client *Client, request *MoveGtmResourceGroupRequest) 
 
 // Summary:
 //
-// Adds or deletes domain names and DNS records in batches.
+// Performs batch operations to add or delete domain names and DNS records.
 //
 // Description:
 //
-// Use this operation for batch DNS tasks that do not require immediate execution.
+// Scenarios: You have a large number of parse operation nodes to execute, but do not require high efficiency for node execution.
 //
 // @param request - OperateBatchDomainRequest
 //
@@ -13569,11 +13633,11 @@ func OperateBatchDomainWithOptions(client *Client, request *OperateBatchDomainRe
 
 // Summary:
 //
-// Adds or deletes domain names and DNS records in batches.
+// Performs batch operations to add or delete domain names and DNS records.
 //
 // Description:
 //
-// Use this operation for batch DNS tasks that do not require immediate execution.
+// Scenarios: You have a large number of parse operation nodes to execute, but do not require high efficiency for node execution.
 //
 // @param request - OperateBatchDomainRequest
 //
@@ -13591,7 +13655,7 @@ func OperateBatchDomain(client *Client, request *OperateBatchDomainRequest) (_re
 
 // Summary:
 //
-// # Pause Public DNS Service
+// Pauses the public DNS service.
 //
 // @param request - PausePdnsServiceRequest
 //
@@ -13639,7 +13703,7 @@ func PausePdnsServiceWithOptions(client *Client, request *PausePdnsServiceReques
 
 // Summary:
 //
-// # Pause Public DNS Service
+// Pauses the public DNS service.
 //
 // @param request - PausePdnsServiceRequest
 //
@@ -13731,7 +13795,7 @@ func PreviewGtmRecoveryPlan(client *Client, request *PreviewGtmRecoveryPlanReque
 
 // Summary:
 //
-// # Delete Public DNS AppKey
+// Deletes a Public DNS AppKey.
 //
 // @param request - RemovePdnsAppKeyRequest
 //
@@ -13779,7 +13843,7 @@ func RemovePdnsAppKeyWithOptions(client *Client, request *RemovePdnsAppKeyReques
 
 // Summary:
 //
-// # Delete Public DNS AppKey
+// Deletes a Public DNS AppKey.
 //
 // @param request - RemovePdnsAppKeyRequest
 //
@@ -13797,7 +13861,7 @@ func RemovePdnsAppKey(client *Client, request *RemovePdnsAppKeyRequest) (_result
 
 // Summary:
 //
-// # Remove Public DNS UDP IP Segment
+// Deletes the UDP IP address CIDR block of public DNS.
 //
 // @param request - RemovePdnsUdpIpSegmentRequest
 //
@@ -13845,7 +13909,7 @@ func RemovePdnsUdpIpSegmentWithOptions(client *Client, request *RemovePdnsUdpIpS
 
 // Summary:
 //
-// # Remove Public DNS UDP IP Segment
+// Deletes the UDP IP address CIDR block of public DNS.
 //
 // @param request - RemovePdnsUdpIpSegmentRequest
 //
@@ -14107,7 +14171,7 @@ func ReplaceCloudGtmAddressPoolAddress(client *Client, request *ReplaceCloudGtmA
 
 // Summary:
 //
-// Replaces the address pools associated with an instance.
+// Replaces the address pools associated with an instance based on the specified parameters.
 //
 // @param tmpReq - ReplaceCloudGtmInstanceConfigAddressPoolRequest
 //
@@ -14173,7 +14237,7 @@ func ReplaceCloudGtmInstanceConfigAddressPoolWithOptions(client *Client, tmpReq 
 
 // Summary:
 //
-// Replaces the address pools associated with an instance.
+// Replaces the address pools associated with an instance based on the specified parameters.
 //
 // @param request - ReplaceCloudGtmInstanceConfigAddressPoolRequest
 //
@@ -14191,7 +14255,7 @@ func ReplaceCloudGtmInstanceConfigAddressPool(client *Client, request *ReplaceCl
 
 // Summary:
 //
-// # Resume Public DNS Service
+// Restores the public DNS service.
 //
 // @param request - ResumePdnsServiceRequest
 //
@@ -14239,7 +14303,7 @@ func ResumePdnsServiceWithOptions(client *Client, request *ResumePdnsServiceRequ
 
 // Summary:
 //
-// # Resume Public DNS Service
+// Restores the public DNS service.
 //
 // @param request - ResumePdnsServiceRequest
 //
@@ -14331,7 +14395,7 @@ func RetrieveDomain(client *Client, request *RetrieveDomainRequest) (_result *Re
 
 // Summary:
 //
-// Revokes the registration information of an Agent.
+// Revokes the registration information of an agent.
 //
 // @param request - RevokeAtiAgentRegisterInfoRequest
 //
@@ -14387,7 +14451,7 @@ func RevokeAtiAgentRegisterInfoWithOptions(client *Client, request *RevokeAtiAge
 
 // Summary:
 //
-// Revokes the registration information of an Agent.
+// Revokes the registration information of an agent.
 //
 // @param request - RevokeAtiAgentRegisterInfoRequest
 //
@@ -14405,7 +14469,7 @@ func RevokeAtiAgentRegisterInfo(client *Client, request *RevokeAtiAgentRegisterI
 
 // Summary:
 //
-// Revokes a real-name registrant.
+// Revokes the real-name verification for a registrant.
 //
 // @param request - RevokeAtiRegistrantRequest
 //
@@ -14453,7 +14517,7 @@ func RevokeAtiRegistrantWithOptions(client *Client, request *RevokeAtiRegistrant
 
 // Summary:
 //
-// Revokes a real-name registrant.
+// Revokes the real-name verification for a registrant.
 //
 // @param request - RevokeAtiRegistrantRequest
 //
@@ -14537,7 +14601,7 @@ func RollbackGtmRecoveryPlan(client *Client, request *RollbackGtmRecoveryPlanReq
 
 // Summary:
 //
-// Searches for agents in the Agent Marketplace.
+// Searches for agents in the Agent Square.
 //
 // @param request - SearchAtiAgentRegisterInfoMarketRequest
 //
@@ -14613,7 +14677,7 @@ func SearchAtiAgentRegisterInfoMarketWithOptions(client *Client, request *Search
 
 // Summary:
 //
-// Searches for agents in the Agent Marketplace.
+// Searches for agents in the Agent Square.
 //
 // @param request - SearchAtiAgentRegisterInfoMarketRequest
 //
@@ -14843,7 +14907,7 @@ func SearchCloudGtmAddresses(client *Client, request *SearchCloudGtmAddressesReq
 
 // Summary:
 //
-// Retrieves instance configurations that match the specified parameters.
+// Searches for instance configurations based on the specified parameters.
 //
 // @param request - SearchCloudGtmInstanceConfigsRequest
 //
@@ -14927,7 +14991,7 @@ func SearchCloudGtmInstanceConfigsWithOptions(client *Client, request *SearchClo
 
 // Summary:
 //
-// Retrieves instance configurations that match the specified parameters.
+// Searches for instance configurations based on the specified parameters.
 //
 // @param request - SearchCloudGtmInstanceConfigsRequest
 //
@@ -14945,7 +15009,7 @@ func SearchCloudGtmInstanceConfigs(client *Client, request *SearchCloudGtmInstan
 
 // Summary:
 //
-// This operation searches for instances based on specified parameters.
+// Queries a list of instances based on the specified parameters.
 //
 // @param request - SearchCloudGtmInstancesRequest
 //
@@ -15013,7 +15077,7 @@ func SearchCloudGtmInstancesWithOptions(client *Client, request *SearchCloudGtmI
 
 // Summary:
 //
-// This operation searches for instances based on specified parameters.
+// Queries a list of instances based on the specified parameters.
 //
 // @param request - SearchCloudGtmInstancesRequest
 //
@@ -15031,7 +15095,7 @@ func SearchCloudGtmInstances(client *Client, request *SearchCloudGtmInstancesReq
 
 // Summary:
 //
-// Searches for health check templates.
+// Queries the list of health check templates.
 //
 // @param request - SearchCloudGtmMonitorTemplatesRequest
 //
@@ -15095,7 +15159,7 @@ func SearchCloudGtmMonitorTemplatesWithOptions(client *Client, request *SearchCl
 
 // Summary:
 //
-// Searches for health check templates.
+// Queries the list of health check templates.
 //
 // @param request - SearchCloudGtmMonitorTemplatesRequest
 //
@@ -15113,7 +15177,7 @@ func SearchCloudGtmMonitorTemplates(client *Client, request *SearchCloudGtmMonit
 
 // Summary:
 //
-// Searches for built-in authoritative DNS records used for recursive resolution.
+// Searches for the built-in authoritative resolution parse records of HTTPDNS.
 //
 // @param request - SearchRecursionRecordsRequest
 //
@@ -15213,7 +15277,7 @@ func SearchRecursionRecordsWithOptions(client *Client, request *SearchRecursionR
 
 // Summary:
 //
-// Searches for built-in authoritative DNS records used for recursive resolution.
+// Searches for the built-in authoritative resolution parse records of HTTPDNS.
 //
 // @param request - SearchRecursionRecordsRequest
 //
@@ -15231,17 +15295,17 @@ func SearchRecursionRecords(client *Client, request *SearchRecursionRecordsReque
 
 // Summary:
 //
-// Searches for zones of built-in authoritative domain names used for recursive resolution.
+// Searches for built-in authoritative domain zones in HTTPDNS.
 //
 // Description:
 //
-// - To retrieve resources, you must specify at least `ResourceId.N` or `Tag.N` (`Tag.N.Key` and `Tag.N.Value`) in the request.
+// - Specify at least the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameter in the request to determine the objects to retrieve.
 //
-// - `Tag.N` is a resource tag that consists of a key-value pair. If you specify only `Tag.N.Key`, all tag values associated with that key are returned. If you specify only `Tag.N.Value`, an error is returned.
+// - Tag.N is a resource tag and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is returned.
 //
-// - If you specify both `Tag.N` and `ResourceId.N`, the operation returns only the resources that are identified by `ResourceId.N` and match all the specified tag key-value pairs.
+// - If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N values must meet all the specified tag key-value pairs.
 //
-// - If you specify multiple tag key-value pairs, only resources that match all of them are returned.
+// - If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.
 //
 // @param tmpReq - SearchRecursionZonesRequest
 //
@@ -15323,17 +15387,17 @@ func SearchRecursionZonesWithOptions(client *Client, tmpReq *SearchRecursionZone
 
 // Summary:
 //
-// Searches for zones of built-in authoritative domain names used for recursive resolution.
+// Searches for built-in authoritative domain zones in HTTPDNS.
 //
 // Description:
 //
-// - To retrieve resources, you must specify at least `ResourceId.N` or `Tag.N` (`Tag.N.Key` and `Tag.N.Value`) in the request.
+// - Specify at least the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameter in the request to determine the objects to retrieve.
 //
-// - `Tag.N` is a resource tag that consists of a key-value pair. If you specify only `Tag.N.Key`, all tag values associated with that key are returned. If you specify only `Tag.N.Value`, an error is returned.
+// - Tag.N is a resource tag and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is returned.
 //
-// - If you specify both `Tag.N` and `ResourceId.N`, the operation returns only the resources that are identified by `ResourceId.N` and match all the specified tag key-value pairs.
+// - If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N values must meet all the specified tag key-value pairs.
 //
-// - If you specify multiple tag key-value pairs, only resources that match all of them are returned.
+// - If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.
 //
 // @param request - SearchRecursionZonesRequest
 //
@@ -15351,7 +15415,7 @@ func SearchRecursionZones(client *Client, request *SearchRecursionZonesRequest) 
 
 // Summary:
 //
-// Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance. After this feature is enabled, you can view resolution logs and statistical reports for the domain name. You can also use the intelligent alerting feature based on abnormal metrics, such as resolution success rate and sudden changes in queries per second (QPS). This improves the observability and operations and maintenance (O&M) efficiency of the GTM instance.
+// Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance on demand. After the feature is enabled, you can view the parse logs and statistical reports of the domain name, and use the intelligent alerting feature based on abnormal metrics such as parse success rate and QPS spikes. This comprehensively improves the observability and O&M efficiency of GTM parse.
 //
 // @param request - SetCloudGtmInstanceConfigLogSwitchRequest
 //
@@ -15407,7 +15471,7 @@ func SetCloudGtmInstanceConfigLogSwitchWithOptions(client *Client, request *SetC
 
 // Summary:
 //
-// Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance. After this feature is enabled, you can view resolution logs and statistical reports for the domain name. You can also use the intelligent alerting feature based on abnormal metrics, such as resolution success rate and sudden changes in queries per second (QPS). This improves the observability and operations and maintenance (O&M) efficiency of the GTM instance.
+// Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance on demand. After the feature is enabled, you can view the parse logs and statistical reports of the domain name, and use the intelligent alerting feature based on abnormal metrics such as parse success rate and QPS spikes. This comprehensively improves the observability and O&M efficiency of GTM parse.
 //
 // @param request - SetCloudGtmInstanceConfigLogSwitchRequest
 //
@@ -15943,7 +16007,7 @@ func SetGtmMonitorStatus(client *Client, request *SetGtmMonitorStatusRequest) (_
 
 // Summary:
 //
-// Submits Agent registration information.
+// Submits the agent registration information.
 //
 // @param request - SubmitAtiAgentRegisterInfoRequest
 //
@@ -15999,7 +16063,7 @@ func SubmitAtiAgentRegisterInfoWithOptions(client *Client, request *SubmitAtiAge
 
 // Summary:
 //
-// Submits Agent registration information.
+// Submits the agent registration information.
 //
 // @param request - SubmitAtiAgentRegisterInfoRequest
 //
@@ -16469,7 +16533,7 @@ func UntagResources(client *Client, request *UntagResourcesRequest) (_result *Un
 
 // Summary:
 //
-// # Modify AppKey State
+// Modifies the status of an AppKey.
 //
 // @param request - UpdateAppKeyStateRequest
 //
@@ -16521,7 +16585,7 @@ func UpdateAppKeyStateWithOptions(client *Client, request *UpdateAppKeyStateRequ
 
 // Summary:
 //
-// # Modify AppKey State
+// Modifies the status of an AppKey.
 //
 // @param request - UpdateAppKeyStateRequest
 //
@@ -16539,7 +16603,7 @@ func UpdateAppKeyState(client *Client, request *UpdateAppKeyStateRequest) (_resu
 
 // Summary:
 //
-// Updates the registration information of an Agent.
+// Updates the registration information of an agent.
 //
 // @param tmpReq - UpdateAtiAgentRegisterInfoRequest
 //
@@ -16625,7 +16689,7 @@ func UpdateAtiAgentRegisterInfoWithOptions(client *Client, tmpReq *UpdateAtiAgen
 
 // Summary:
 //
-// Updates the registration information of an Agent.
+// Updates the registration information of an agent.
 //
 // @param request - UpdateAtiAgentRegisterInfoRequest
 //
@@ -16643,7 +16707,7 @@ func UpdateAtiAgentRegisterInfo(client *Client, request *UpdateAtiAgentRegisterI
 
 // Summary:
 //
-// Updates alert settings.
+// Updates the alert settings.
 //
 // @param request - UpdateAtiAlertSettingsRequest
 //
@@ -16695,7 +16759,7 @@ func UpdateAtiAlertSettingsWithOptions(client *Client, request *UpdateAtiAlertSe
 
 // Summary:
 //
-// Updates alert settings.
+// Updates the alert settings.
 //
 // @param request - UpdateAtiAlertSettingsRequest
 //
@@ -16713,7 +16777,7 @@ func UpdateAtiAlertSettings(client *Client, request *UpdateAtiAlertSettingsReque
 
 // Summary:
 //
-// Modifies a real-name registrant.
+// Modifies the real-name registrant.
 //
 // @param request - UpdateAtiRegistrantRequest
 //
@@ -16801,7 +16865,7 @@ func UpdateAtiRegistrantWithOptions(client *Client, request *UpdateAtiRegistrant
 
 // Summary:
 //
-// Modifies a real-name registrant.
+// Modifies the real-name registrant.
 //
 // @param request - UpdateAtiRegistrantRequest
 //
@@ -17243,7 +17307,7 @@ func UpdateCloudGtmAddressPoolEnableStatus(client *Client, request *UpdateCloudG
 
 // Summary:
 //
-// Updates the load balancing policy of an address pool.
+// Modifies the load balancing policy of an address pool.
 //
 // @param request - UpdateCloudGtmAddressPoolLbStrategyRequest
 //
@@ -17303,7 +17367,7 @@ func UpdateCloudGtmAddressPoolLbStrategyWithOptions(client *Client, request *Upd
 
 // Summary:
 //
-// Updates the load balancing policy of an address pool.
+// Modifies the load balancing policy of an address pool.
 //
 // @param request - UpdateCloudGtmAddressPoolLbStrategyRequest
 //
@@ -17469,7 +17533,7 @@ func UpdateCloudGtmAddressRemark(client *Client, request *UpdateCloudGtmAddressR
 
 // Summary:
 //
-// 更新全局流量管理告警设置
+// Updates the global traffic management alert settings.
 //
 // @param tmpReq - UpdateCloudGtmGlobalAlertRequest
 //
@@ -17535,7 +17599,7 @@ func UpdateCloudGtmGlobalAlertWithOptions(client *Client, tmpReq *UpdateCloudGtm
 
 // Summary:
 //
-// 更新全局流量管理告警设置
+// Updates the global traffic management alert settings.
 //
 // @param request - UpdateCloudGtmGlobalAlertRequest
 //
@@ -17551,6 +17615,10 @@ func UpdateCloudGtmGlobalAlert(client *Client, request *UpdateCloudGtmGlobalAler
 	return _result, _err
 }
 
+// Summary:
+//
+// Updates the alert configuration of an instance.
+//
 // @param tmpReq - UpdateCloudGtmInstanceConfigAlertRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -17625,6 +17693,10 @@ func UpdateCloudGtmInstanceConfigAlertWithOptions(client *Client, tmpReq *Update
 	return _result, _err
 }
 
+// Summary:
+//
+// Updates the alert configuration of an instance.
+//
 // @param request - UpdateCloudGtmInstanceConfigAlertRequest
 //
 // @return UpdateCloudGtmInstanceConfigAlertResponse
@@ -17727,13 +17799,13 @@ func UpdateCloudGtmInstanceConfigBasic(client *Client, request *UpdateCloudGtmIn
 
 // Summary:
 //
-// Updates the enablement status of an instance configuration based on the input parameters.
+// Updates the enable status of an instance based on the specified parameters.
 //
 // Description:
 //
-// - If a domain name is **enabled*	- and its health status is **Normal**, the service associated with the access domain name is **active**.
+// - If the domain name is **enabled*	- and the health status is **Normal**, the service availability status of the accessed domain name is **Available**.
 //
-// - If a domain name is **disabled*	- or its health status is **abnormal**, the service associated with the access domain name is **unavailable**.
+// - If the domain name is **disabled*	- or the health status is **Abnormal**, the service availability status of the accessed domain name is **Unavailable**.
 //
 // @param request - UpdateCloudGtmInstanceConfigEnableStatusRequest
 //
@@ -17793,13 +17865,13 @@ func UpdateCloudGtmInstanceConfigEnableStatusWithOptions(client *Client, request
 
 // Summary:
 //
-// Updates the enablement status of an instance configuration based on the input parameters.
+// Updates the enable status of an instance based on the specified parameters.
 //
 // Description:
 //
-// - If a domain name is **enabled*	- and its health status is **Normal**, the service associated with the access domain name is **active**.
+// - If the domain name is **enabled*	- and the health status is **Normal**, the service availability status of the accessed domain name is **Available**.
 //
-// - If a domain name is **disabled*	- or its health status is **abnormal**, the service associated with the access domain name is **unavailable**.
+// - If the domain name is **disabled*	- or the health status is **Abnormal**, the service availability status of the accessed domain name is **Unavailable**.
 //
 // @param request - UpdateCloudGtmInstanceConfigEnableStatusRequest
 //
@@ -17975,6 +18047,10 @@ func UpdateCloudGtmInstanceConfigRemark(client *Client, request *UpdateCloudGtmI
 	return _result, _err
 }
 
+// Summary:
+//
+// Updates the name of an instance.
+//
 // @param request - UpdateCloudGtmInstanceNameRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -18027,6 +18103,10 @@ func UpdateCloudGtmInstanceNameWithOptions(client *Client, request *UpdateCloudG
 	return _result, _err
 }
 
+// Summary:
+//
+// Updates the name of an instance.
+//
 // @param request - UpdateCloudGtmInstanceNameRequest
 //
 // @return UpdateCloudGtmInstanceNameResponse
@@ -18145,6 +18225,10 @@ func UpdateCloudGtmMonitorTemplate(client *Client, request *UpdateCloudGtmMonito
 	return _result, _err
 }
 
+// Summary:
+//
+// Modifies the remark of a health check template.
+//
 // @param request - UpdateCloudGtmMonitorTemplateRemarkRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -18197,6 +18281,10 @@ func UpdateCloudGtmMonitorTemplateRemarkWithOptions(client *Client, request *Upd
 	return _result, _err
 }
 
+// Summary:
+//
+// Modifies the remark of a health check template.
+//
 // @param request - UpdateCloudGtmMonitorTemplateRemarkRequest
 //
 // @return UpdateCloudGtmMonitorTemplateRemarkResponse
@@ -18299,7 +18387,7 @@ func UpdateCustomLine(client *Client, request *UpdateCustomLineRequest) (_result
 
 // Summary:
 //
-// Modifies the weight of a DNS record based on the specified parameters.
+// Updates the weight of a DNS record based on the specified parameters.
 //
 // @param request - UpdateDNSSLBWeightRequest
 //
@@ -18355,7 +18443,7 @@ func UpdateDNSSLBWeightWithOptions(client *Client, request *UpdateDNSSLBWeightRe
 
 // Summary:
 //
-// Modifies the weight of a DNS record based on the specified parameters.
+// Updates the weight of a DNS record based on the specified parameters.
 //
 // @param request - UpdateDNSSLBWeightRequest
 //
@@ -19249,7 +19337,7 @@ func UpdateDomainRemark(client *Client, request *UpdateDomainRemarkRequest) (_re
 
 // Summary:
 //
-// Updates an access policy.
+// Updates an access policy based on the specified parameters.
 //
 // @param request - UpdateGtmAccessStrategyRequest
 //
@@ -19313,7 +19401,7 @@ func UpdateGtmAccessStrategyWithOptions(client *Client, request *UpdateGtmAccess
 
 // Summary:
 //
-// Updates an access policy.
+// Updates an access policy based on the specified parameters.
 //
 // @param request - UpdateGtmAccessStrategyRequest
 //
@@ -19917,7 +20005,7 @@ func UpdateRecursionRecordEnableStatus(client *Client, request *UpdateRecursionR
 
 // Summary:
 //
-// Updates the remarks for a built-in authoritative record in HTTPDNS.
+// Modifies the remark of a built-in authoritative resolution record in HTTPDNS.
 //
 // @param request - UpdateRecursionRecordRemarkRequest
 //
@@ -19969,7 +20057,7 @@ func UpdateRecursionRecordRemarkWithOptions(client *Client, request *UpdateRecur
 
 // Summary:
 //
-// Updates the remarks for a built-in authoritative record in HTTPDNS.
+// Modifies the remark of a built-in authoritative resolution record in HTTPDNS.
 //
 // @param request - UpdateRecursionRecordRemarkRequest
 //
@@ -20215,13 +20303,13 @@ func UpdateRecursionZoneEffectiveScope(client *Client, request *UpdateRecursionZ
 
 // Summary:
 //
-// Modifies the recursive proxy mode for a zone.
+// Modifies the recursive proxy mode for the built-in authoritative zone in recursive resolution.
 //
 // Description:
 //
-// The end IP address of each IP segment must be greater than or equal to the start IP address.
+// The IP addresses in each IP address range must meet the following requirement: EndIp >= StartIp.
 //
-// The IP address ranges of all IP segments for the domain name cannot overlap across custom lines.
+// The IP address ranges in all custom lines under a domain name must not overlap.
 //
 // @param request - UpdateRecursionZoneProxyPatternRequest
 //
@@ -20273,13 +20361,13 @@ func UpdateRecursionZoneProxyPatternWithOptions(client *Client, request *UpdateR
 
 // Summary:
 //
-// Modifies the recursive proxy mode for a zone.
+// Modifies the recursive proxy mode for the built-in authoritative zone in recursive resolution.
 //
 // Description:
 //
-// The end IP address of each IP segment must be greater than or equal to the start IP address.
+// The IP addresses in each IP address range must meet the following requirement: EndIp >= StartIp.
 //
-// The IP address ranges of all IP segments for the domain name cannot overlap across custom lines.
+// The IP address ranges in all custom lines under a domain name must not overlap.
 //
 // @param request - UpdateRecursionZoneProxyPatternRequest
 //
@@ -20465,11 +20553,11 @@ func UpdateRspDomainServerProhibitStatusForGateway(client *Client, request *Upda
 
 // Summary:
 //
-// Updates the server-side status of a domain name.
+// Updates the status information of a specific domain name.
 //
 // Description:
 //
-// This operation updates the server-side status of a domain name.
+// This operation updates the server status of a domain name.
 //
 // @param request - UpdateRspDomainServerProhibitStatusForGatewayOteRequest
 //
@@ -20525,11 +20613,11 @@ func UpdateRspDomainServerProhibitStatusForGatewayOteWithOptions(client *Client,
 
 // Summary:
 //
-// Updates the server-side status of a domain name.
+// Updates the status information of a specific domain name.
 //
 // Description:
 //
-// This operation updates the server-side status of a domain name.
+// This operation updates the server status of a domain name.
 //
 // @param request - UpdateRspDomainServerProhibitStatusForGatewayOteRequest
 //
@@ -20629,7 +20717,7 @@ func ValidateDnsGtmCnameRrCanUse(client *Client, request *ValidateDnsGtmCnameRrC
 
 // Summary:
 //
-// Validates a UDP IP address segment for Public DNS.
+// Validates the UDP IP address ranges of Public DNS.
 //
 // @param request - ValidatePdnsUdpIpSegmentRequest
 //
@@ -20681,7 +20769,7 @@ func ValidatePdnsUdpIpSegmentWithOptions(client *Client, request *ValidatePdnsUd
 
 // Summary:
 //
-// Validates a UDP IP address segment for Public DNS.
+// Validates the UDP IP address ranges of Public DNS.
 //
 // @param request - ValidatePdnsUdpIpSegmentRequest
 //
@@ -20769,7 +20857,7 @@ func VerifyAtiAgentDnsRecords(client *Client, request *VerifyAtiAgentDnsRecordsR
 
 // Summary:
 //
-// Triggers an ACME pre-check.
+// Triggers an ACME precheck.
 //
 // @param request - VerifyAtiAgentRegisterInfoAcmeChallengeRecordRequest
 //
@@ -20817,7 +20905,7 @@ func VerifyAtiAgentRegisterInfoAcmeChallengeRecordWithOptions(client *Client, re
 
 // Summary:
 //
-// Triggers an ACME pre-check.
+// Triggers an ACME precheck.
 //
 // @param request - VerifyAtiAgentRegisterInfoAcmeChallengeRecordRequest
 //
